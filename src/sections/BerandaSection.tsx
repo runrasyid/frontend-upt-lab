@@ -29,7 +29,9 @@ function DivisionMarquee() {
       <div ref={trackRef} className="marquee-track">
         {items.map((d, i) => (
           <span key={i} className="flex shrink-0 items-center gap-6 pr-6 text-[13px] font-semibold tracking-tight text-ink/80 md:text-[15px]">
-            <span className="font-mono text-[10px] tracking-[0.16em] text-ink-muted">{String((i % divisions.length) + 1).padStart(2, '0')}</span>
+            <span className="font-mono text-[10px] tracking-[0.16em] text-ink-muted">
+              {String((i % divisions.length) + 1).padStart(2, '0')}
+            </span>
             {d}
             <span className="h-1 w-1 rounded-full bg-accent" aria-hidden />
           </span>
@@ -39,7 +41,7 @@ function DivisionMarquee() {
   );
 }
 
-export function HeroSection() {
+export function BerandaSection() {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -74,52 +76,52 @@ export function HeroSection() {
   }, []);
 
   return (
-    <section ref={ref} id="top" className="relative z-20 flex min-h-[100svh] flex-col overflow-hidden pt-20 md:pt-28">
+    <section ref={ref} id="beranda" className="relative z-20 flex min-h-[100svh] flex-col overflow-hidden pt-20 md:pt-28">
       <div className="noise-grid pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_70%_45%,#000_10%,transparent_65%)]" />
 
       <div className="mx-auto grid w-full max-w-[1400px] flex-1 grid-cols-1 gap-8 px-5 md:grid-cols-[1.02fr_1fr] md:px-10">
         <div data-hero-copy className="flex flex-col justify-start pt-6 md:justify-center md:pt-0 md:pb-16">
           <p data-hero-fade className="eyebrow flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-            UPT Laboratorium &middot; Research Infrastructure
+            UPT Laboratorium &middot; Institut Widya Pratama
           </p>
 
           <KineticHeadline
             as="h1"
             play="load"
             delay={0.25}
-            className="display mt-4 text-[clamp(2.35rem,7.2vw,6.4rem)] text-ink md:mt-7"
+            className="display mt-4 text-[clamp(2.25rem,6.4vw,5.6rem)] text-ink md:mt-7"
             lines={[
-              'Precision',
-              'Infrastructure',
+              'Pelaksana Teknis',
+              '& Pengelolaan',
               <>
-                for Next-Gen <span className="text-accent">Research.</span>
+                Laboratorium <span className="text-accent">Terpadu.</span>
               </>,
             ]}
           />
 
-          <p data-hero-fade className="mt-5 max-w-[30rem] text-[15px] leading-relaxed text-ink-muted md:mt-7 md:text-[17px]">
-            Twelve specialized laboratories, research-grade instruments and on-demand compute, engineered for the teams turning ideas
-            into validated results.
+          <p data-hero-fade className="mt-5 max-w-[32rem] text-[15px] leading-relaxed text-ink-muted md:mt-7 md:text-[17px]">
+            UPT Laboratorium Komputer dan Bahasa Institut Widya Pratama. Berfokus utama pada pemeliharaan infrastruktur laboratorium
+            komputer, dukungan teknis sivitas akademika, serta pengembangan kompetensi praktikum.
           </p>
 
           <div data-hero-fade className="mt-6 flex flex-wrap items-center gap-3 md:mt-9">
             <button
               type="button"
-              onClick={() => scrollToTarget('#labs')}
+              onClick={() => scrollToTarget('#daftar')}
               className="btn-press group inline-flex items-center gap-3 rounded-full bg-ink py-2 pr-2 pl-5 text-[14px] font-semibold text-paper shadow-[0_14px_30px_-14px_rgba(17,18,20,0.7)] md:text-[15px]"
             >
-              Explore Facilities
-              <span className="grid h-8 w-8 place-items-center rounded-full bg-white/12 transition-transform duration-300 group-hover:translate-x-0.5">
+              Daftar UPT 2026
+              <span className="grid h-8 w-8 place-items-center rounded-full bg-paper/15 transition-transform duration-300 group-hover:translate-x-0.5">
                 <ArrowRightIcon size={15} weight="bold" />
               </span>
             </button>
             <button
               type="button"
-              onClick={() => scrollToTarget('#process')}
+              onClick={() => scrollToTarget('#tentang')}
               className="btn-press glass-pill inline-flex items-center gap-2 rounded-full px-5 py-3 text-[14px] font-semibold text-ink md:text-[15px]"
             >
-              View Process
+              Tentang Kami
             </button>
           </div>
         </div>
@@ -130,15 +132,15 @@ export function HeroSection() {
         {/* 3D stage area: the persistent laptop canvas renders behind this column */}
         <div className="relative hidden md:block" aria-hidden="true">
           <div data-hero-hud className="absolute top-[10%] right-[2%] text-right font-mono text-[10.5px] leading-relaxed tracking-[0.14em] text-ink-muted">
-            <span className="text-ink">SCREEN</span> &middot; ONLINE
+            <span className="text-ink">LAYAR</span> &middot; AKTIF
             <br />
-            NODE 07 / BUILDING A
+            LAB KOMPUTER &amp; BAHASA
           </div>
           <div data-hero-hud className="absolute bottom-[10%] right-[2%] text-right font-mono text-[10.5px] leading-relaxed tracking-[0.14em] text-ink-muted">
             <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[#5FAF8C]" />
-            ALL SYSTEMS NOMINAL
+            SELURUH SISTEM SIAP
             <br />
-            UPTIME 99.4% &middot; 12 LABS
+            KESIAPAN 99% &middot; IWP
           </div>
           <div
             data-hero-hud
@@ -149,13 +151,13 @@ export function HeroSection() {
 
       <div className="mx-auto mt-auto w-full max-w-[1400px] px-5 pb-6 md:px-10 md:pb-8">
         <div className="mb-4 flex items-end justify-between">
-          <span className="eyebrow hidden md:inline">Research divisions</span>
+          <span className="eyebrow hidden md:inline">Bidang operasional</span>
           <button
             type="button"
-            onClick={() => scrollToTarget('#pillars')}
+            onClick={() => scrollToTarget('#tentang')}
             className="eyebrow ml-auto inline-flex items-center gap-2 hover:text-ink"
           >
-            Scroll to explore <ArrowDownIcon size={12} weight="bold" />
+            Gulir untuk menjelajah <ArrowDownIcon size={12} weight="bold" />
           </button>
         </div>
         <DivisionMarquee />

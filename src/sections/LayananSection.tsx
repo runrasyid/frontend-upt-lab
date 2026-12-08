@@ -10,26 +10,26 @@ function FacilityDiagram({ kind }: { kind: Facility['visual'] }) {
       <svg viewBox="0 0 320 180" className="h-full w-full" fill="none" aria-hidden="true">
         <defs>
           <pattern id="grid-hpc" width="20" height="20" patternUnits="userSpaceOnUse">
-            <path d="M 20 0 L 0 0 0 20" stroke="#111214" strokeOpacity="0.06" strokeWidth="1" />
+            <path d="M 20 0 L 0 0 0 20" stroke="var(--color-ink)" strokeOpacity="0.06" strokeWidth="1" />
           </pattern>
         </defs>
-        <rect width="320" height="180" rx="14" fill="#F4F5F7" />
+        <rect width="320" height="180" rx="14" fill="var(--color-canvas)" />
         <rect width="320" height="180" rx="14" fill="url(#grid-hpc)" />
-        {/* GPU node racks */}
+        {/* Unit workstation racks */}
         {[0, 1, 2, 3].map((col) => (
           <g key={col} transform={`translate(${34 + col * 66}, 32)`}>
-            <rect width="52" height="116" rx="8" fill="#FFFFFF" stroke="#111214" strokeOpacity="0.12" />
+            <rect width="52" height="116" rx="8" fill="var(--color-surface)" stroke="var(--color-ink)" strokeOpacity="0.14" />
             {[0, 1, 2, 3, 4].map((row) => (
               <g key={row} transform={`translate(8, ${12 + row * 19})`}>
-                <rect width="36" height="11" rx="3" fill={col === 1 && row < 3 ? '#7E7CA8' : '#EAECEF'} />
-                <circle cx="30" cy="5.5" r="2" fill={col === 1 && row < 3 ? '#FFFFFF' : '#5A606B'} opacity="0.7" />
+                <rect width="36" height="11" rx="3" fill={col === 1 && row < 3 ? 'var(--color-accent)' : 'var(--color-canvas-2)'} />
+                <circle cx="30" cy="5.5" r="2" fill={col === 1 && row < 3 ? '#FFFFFF' : 'var(--color-ink-muted)'} opacity="0.75" />
               </g>
             ))}
           </g>
         ))}
-        <path d="M60 156 H260" stroke="#7E7CA8" strokeWidth="1.5" strokeDasharray="4 4" />
-        <circle cx="126" cy="156" r="3.5" fill="#5B598A" />
-        <circle cx="192" cy="156" r="3.5" fill="#5B598A" />
+        <path d="M60 156 H260" stroke="var(--color-accent)" strokeWidth="1.5" strokeDasharray="4 4" />
+        <circle cx="126" cy="156" r="3.5" fill="var(--color-accent-deep)" />
+        <circle cx="192" cy="156" r="3.5" fill="var(--color-accent-deep)" />
       </svg>
     );
   }
@@ -37,14 +37,14 @@ function FacilityDiagram({ kind }: { kind: Facility['visual'] }) {
   if (kind === 'iot') {
     return (
       <svg viewBox="0 0 320 180" className="h-full w-full" fill="none" aria-hidden="true">
-        <rect width="320" height="180" rx="14" fill="#F4F5F7" />
-        {/* Concentric RF rings */}
-        <circle cx="160" cy="90" r="68" stroke="#7E7CA8" strokeOpacity="0.22" strokeDasharray="3 5" />
-        <circle cx="160" cy="90" r="46" stroke="#7E7CA8" strokeOpacity="0.38" />
-        <circle cx="160" cy="90" r="24" fill="#FFFFFF" stroke="#111214" strokeOpacity="0.16" />
-        <rect x="150" y="80" width="20" height="20" rx="4" fill="#111214" />
-        <rect x="155" y="85" width="10" height="10" rx="2" fill="#7E7CA8" />
-        {/* Sensor nodes */}
+        <rect width="320" height="180" rx="14" fill="var(--color-canvas)" />
+        {/* Concentric support rings */}
+        <circle cx="160" cy="90" r="68" stroke="var(--color-accent)" strokeOpacity="0.25" strokeDasharray="3 5" />
+        <circle cx="160" cy="90" r="46" stroke="var(--color-accent)" strokeOpacity="0.42" />
+        <circle cx="160" cy="90" r="24" fill="var(--color-surface)" stroke="var(--color-ink)" strokeOpacity="0.18" />
+        <rect x="150" y="80" width="20" height="20" rx="4" fill="var(--color-ink)" />
+        <rect x="155" y="85" width="10" height="10" rx="2" fill="var(--color-accent)" />
+        {/* Connected client nodes */}
         {[
           [66, 48],
           [254, 48],
@@ -53,9 +53,9 @@ function FacilityDiagram({ kind }: { kind: Facility['visual'] }) {
           [160, 22],
         ].map(([cx, cy], i) => (
           <g key={i}>
-            <line x1="160" y1="90" x2={cx} y2={cy} stroke="#111214" strokeOpacity="0.14" />
-            <circle cx={cx} cy={cy} r="10" fill="#FFFFFF" stroke="#111214" strokeOpacity="0.16" />
-            <circle cx={cx} cy={cy} r="3.5" fill={i % 2 === 0 ? '#5B598A' : '#111214'} />
+            <line x1="160" y1="90" x2={cx} y2={cy} stroke="var(--color-ink)" strokeOpacity="0.16" />
+            <circle cx={cx} cy={cy} r="10" fill="var(--color-surface)" stroke="var(--color-ink)" strokeOpacity="0.18" />
+            <circle cx={cx} cy={cy} r="3.5" fill={i % 2 === 0 ? 'var(--color-accent-deep)' : 'var(--color-ink)'} />
           </g>
         ))}
       </svg>
@@ -70,7 +70,7 @@ function FacilityDiagram({ kind }: { kind: Facility['visual'] }) {
           <path d="M24 45 H296 M24 90 H296 M24 135 H296" />
           <path d="M80 20 V160 M160 20 V160 M240 20 V160" />
         </g>
-        {/* Shield & telemetry waveform */}
+        {/* Shield & signal waveform */}
         <path
           d="M160 34 L208 52 V92 C208 122 186 140 160 150 C134 140 112 122 112 92 V52 Z"
           fill="#1B1D24"
@@ -85,8 +85,8 @@ function FacilityDiagram({ kind }: { kind: Facility['visual'] }) {
           strokeLinejoin="round"
         />
         <circle cx="160" cy="66" r="4" fill="#F8F9FA" />
-        <text x="30" y="34" fill="#9FA6B2" fontFamily="JetBrains Mono, monospace" fontSize="9" letterSpacing="1.5">
-          AIR-GAPPED RANGE · ACTIVE
+        <text x="30" y="34" fill="#9FA6B2" fontFamily="JetBrains Mono, monospace" fontSize="9" letterSpacing="1.4">
+          JARINGAN &amp; KELISTRIKAN · SIAGA
         </text>
       </svg>
     );
@@ -94,16 +94,16 @@ function FacilityDiagram({ kind }: { kind: Facility['visual'] }) {
 
   return (
     <svg viewBox="0 0 320 180" className="h-full w-full" fill="none" aria-hidden="true">
-      <rect width="320" height="180" rx="14" fill="#F4F5F7" />
-      {/* Isometric wireframe part + caliper ticks */}
+      <rect width="320" height="180" rx="14" fill="var(--color-canvas)" />
+      {/* Isometric module + calibration ticks */}
       <g transform="translate(160, 92)">
-        <polygon points="0,-54 64,-22 0,10 -64,-22" fill="#FFFFFF" stroke="#111214" strokeOpacity="0.22" />
-        <polygon points="-64,-22 0,10 0,56 -64,24" fill="#EAECEF" stroke="#111214" strokeOpacity="0.22" />
-        <polygon points="64,-22 0,10 0,56 64,24" fill="#DFDFE9" stroke="#5B598A" strokeOpacity="0.45" />
-        <ellipse cx="0" cy="-22" rx="22" ry="11" fill="#F4F5F7" stroke="#5B598A" strokeWidth="1.5" />
-        <path d="M-84,-22 H-70 M70,-22 H84 M0,-66 V-58" stroke="#5B598A" strokeWidth="1.5" />
+        <polygon points="0,-54 64,-22 0,10 -64,-22" fill="var(--color-surface)" stroke="var(--color-ink)" strokeOpacity="0.22" />
+        <polygon points="-64,-22 0,10 0,56 -64,24" fill="var(--color-canvas-2)" stroke="var(--color-ink)" strokeOpacity="0.22" />
+        <polygon points="64,-22 0,10 0,56 64,24" fill="var(--color-accent)" fillOpacity="0.24" stroke="var(--color-accent-deep)" strokeOpacity="0.55" />
+        <ellipse cx="0" cy="-22" rx="22" ry="11" fill="var(--color-canvas)" stroke="var(--color-accent-deep)" strokeWidth="1.5" />
+        <path d="M-84,-22 H-70 M70,-22 H84 M0,-66 V-58" stroke="var(--color-accent-deep)" strokeWidth="1.5" />
       </g>
-      <g stroke="#111214" strokeOpacity="0.25" strokeWidth="1">
+      <g stroke="var(--color-ink)" strokeOpacity="0.25" strokeWidth="1">
         <path d="M28 156 H292" />
         {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((t) => (
           <path key={t} d={`M${28 + t * 26.4} 152 V${t % 2 === 0 ? 162 : 158}`} />
@@ -120,7 +120,7 @@ function FacilityIcon({ kind }: { kind: Facility['visual'] }) {
   return <CubeIcon size={18} weight="bold" />;
 }
 
-export function HorizontalLabsSection() {
+export function LayananSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -169,7 +169,7 @@ export function HorizontalLabsSection() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="labs" className="relative z-20">
+    <section ref={sectionRef} id="layanan" className="relative z-20">
       <div
         ref={pinRef}
         className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden pt-20 pb-8 md:pt-24 md:pb-8"
@@ -183,7 +183,7 @@ export function HorizontalLabsSection() {
             ref={bgWordRef}
             className="whitespace-nowrap text-[clamp(6.5rem,18vw,16rem)] leading-none font-extrabold tracking-[-0.06em] text-ink/[0.045]"
           >
-            UPT LABORATORIUM &middot; RESEARCH FACILITIES &middot; UPT LABORATORIUM
+            UPT LABORATORIUM &middot; INSTITUT WIDYA PRATAMA &middot; UPT LABORATORIUM
           </div>
         </div>
 
@@ -192,15 +192,15 @@ export function HorizontalLabsSection() {
           <div>
             <p className="eyebrow flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-              02 &middot; Lab Facilities
+              02 &middot; Ruang &amp; Layanan Utama
             </p>
             <KineticHeadline
               className="display mt-3 text-[clamp(2rem,4.6vw,3.9rem)] text-ink"
-              lines={['Purpose-built spaces', <span className="text-ink-muted">for every discipline.</span>]}
+              lines={['Layanan teknis menyeluruh', <span className="text-ink-muted">untuk aktivitas akademik.</span>]}
             />
           </div>
           <div className="flex items-center gap-4">
-            <span className="eyebrow hidden sm:inline">Scroll to traverse</span>
+            <span className="eyebrow hidden sm:inline">Gulir untuk menelusuri</span>
             <span
               ref={counterRef}
               className="glass-pill rounded-full px-4 py-1.5 font-mono text-[12px] font-semibold tracking-[0.14em] text-ink"
@@ -219,7 +219,7 @@ export function HorizontalLabsSection() {
             {facilities.map((lab) => (
               <article
                 key={lab.index}
-                className="card-light group flex w-[84vw] max-w-[520px] shrink-0 flex-col justify-between rounded-[26px] bg-white/95 p-5 backdrop-blur-sm transition-[border-color,box-shadow] duration-500 hover:border-ink/25 hover:shadow-lift sm:w-[70vw] md:w-[480px] md:p-6"
+                className="card-light group flex w-[84vw] max-w-[520px] shrink-0 flex-col justify-between rounded-[26px] bg-surface/95 p-5 backdrop-blur-sm transition-[border-color,box-shadow] duration-500 hover:border-ink/25 hover:shadow-lift sm:w-[70vw] md:w-[480px] md:p-6"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
@@ -230,9 +230,9 @@ export function HorizontalLabsSection() {
                       <span className="rounded-full bg-canvas px-3 py-1 font-mono text-[10.5px] font-medium tracking-[0.12em] text-ink-muted uppercase">
                         {lab.capacity}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 font-mono text-[10.5px] font-medium tracking-[0.12em] text-ink uppercase">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 font-mono text-[10.5px] font-medium tracking-[0.12em] text-ink uppercase">
                         <span
-                          className={`h-1.5 w-1.5 rounded-full ${lab.status === 'Online' ? 'bg-[#5FAF8C]' : 'bg-accent-deep'}`}
+                          className={`h-1.5 w-1.5 rounded-full ${lab.status === 'Aktif' ? 'bg-[#5FAF8C]' : 'bg-accent-deep'}`}
                         />
                         {lab.status}
                       </span>
@@ -266,13 +266,13 @@ export function HorizontalLabsSection() {
                     ))}
                   </dl>
                   <div className="mt-4 flex items-center justify-between">
-                    <span className="font-mono text-[10px] tracking-[0.16em] text-ink-muted uppercase">{lab.short} DIVISION</span>
+                    <span className="font-mono text-[10px] tracking-[0.16em] text-ink-muted uppercase">{lab.short}</span>
                     <button
                       type="button"
-                      onClick={() => scrollToTarget('#contact')}
+                      onClick={() => scrollToTarget('#daftar')}
                       className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-ink transition-colors hover:text-accent-deep"
                     >
-                      Request slot <ArrowUpRightIcon size={13} weight="bold" />
+                      Ajukan / Daftar <ArrowUpRightIcon size={13} weight="bold" />
                     </button>
                   </div>
                 </div>
@@ -284,7 +284,7 @@ export function HorizontalLabsSection() {
         {/* Bottom horizontal progress bar */}
         <div className="mx-auto w-full max-w-[1400px] px-5 md:px-10">
           <div className="flex items-center gap-4">
-            <span className="font-mono text-[10px] tracking-[0.16em] text-ink-muted uppercase">Facilities Track</span>
+            <span className="font-mono text-[10px] tracking-[0.16em] text-ink-muted uppercase">Daftar Layanan</span>
             <div className="relative h-[3px] flex-1 overflow-hidden rounded-full bg-ink/10">
               <div
                 ref={progressBarRef}
@@ -292,7 +292,7 @@ export function HorizontalLabsSection() {
                 style={{ transform: 'scaleX(0)' }}
               />
             </div>
-            <span className="font-mono text-[10px] tracking-[0.16em] text-ink-muted uppercase">04 Labs</span>
+            <span className="font-mono text-[10px] tracking-[0.16em] text-ink-muted uppercase">04 Bidang</span>
           </div>
         </div>
       </div>

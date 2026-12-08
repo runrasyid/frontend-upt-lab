@@ -25,7 +25,7 @@ function QrCode({ value, className = '' }: { value: string; className?: string }
       className={className}
       shapeRendering="crispEdges"
       role="img"
-      aria-label={`QR code for ${value}`}
+      aria-label={`Kode QR untuk ${value}`}
     >
       <rect x="-2" y="-2" width={size + 4} height={size + 4} fill="#ffffff" rx="1.5" />
       <path d={path} fill="#111214" />
@@ -83,7 +83,7 @@ export function HangingCard({ member }: HangingCardProps) {
         role="button"
         tabIndex={0}
         aria-pressed={flipped}
-        aria-label={`${member.name}, ${member.role}. ${flipped ? 'Showing profile details' : 'Flip card to view profile'}`}
+        aria-label={`${member.name}, ${member.role}. ${flipped ? 'Menampilkan detail profil' : 'Balik kartu untuk melihat profil'}`}
         onClick={toggle}
         onKeyDown={onKey}
         onPointerMove={onMove}
@@ -93,7 +93,7 @@ export function HangingCard({ member }: HangingCardProps) {
         {/* Front */}
         <div className="card-face card-light flex flex-col p-3.5 sm:p-4">
           <div className="flex items-center justify-between px-1 pb-3 font-mono text-[9.5px] tracking-[0.16em] text-ink-muted uppercase">
-            <span>UPT LAB &middot; TEAM</span>
+            <span>UPT LAB &middot; PENGELOLA</span>
             <span className="text-ink">#{member.id}</span>
           </div>
           <div className="relative min-h-0 flex-1 overflow-hidden rounded-xl" style={{ background: member.palette.bg }}>
@@ -104,7 +104,7 @@ export function HangingCard({ member }: HangingCardProps) {
             <p className="mt-1 text-[13px] text-ink-muted">{member.role}</p>
           </div>
           <div className="mt-4 flex items-center justify-between border-t border-line px-1 pt-3">
-            <span className="font-mono text-[9.5px] tracking-[0.16em] text-ink uppercase">View Profile</span>
+            <span className="font-mono text-[9.5px] tracking-[0.16em] text-ink uppercase">Lihat Profil</span>
             <span className="grid h-7 w-7 place-items-center rounded-full bg-ink text-paper">
               <ArrowUpRightIcon size={13} weight="bold" />
             </span>
@@ -114,14 +114,17 @@ export function HangingCard({ member }: HangingCardProps) {
         </div>
 
         {/* Back */}
-        <div className="card-face card-back holo-back flex flex-col border border-white/70 p-4 text-ink shadow-[0_30px_60px_-28px_rgba(54,58,72,0.45)]">
+        <div className="card-face card-back holo-back flex flex-col border border-white/70 p-4 text-ink shadow-[0_30px_60px_-28px_rgba(54,58,72,0.45)] dark:border-white/15 dark:shadow-[0_30px_60px_-28px_rgba(0,0,0,0.75)]">
           <div className="flex items-center justify-between font-mono text-[9.5px] tracking-[0.16em] text-ink-muted uppercase">
-            <span>Profile &middot; #{member.id}</span>
+            <span>Profil &middot; #{member.id}</span>
             <ArrowsClockwiseIcon size={14} weight="bold" className="text-ink" aria-hidden />
           </div>
 
           <div className="mt-3 flex items-center gap-3">
-            <span className="h-11 w-11 shrink-0 overflow-hidden rounded-full ring-2 ring-white/80" style={{ background: member.palette.bg }}>
+            <span
+              className="h-11 w-11 shrink-0 overflow-hidden rounded-full ring-2 ring-white/80 dark:ring-white/25"
+              style={{ background: member.palette.bg }}
+            >
               <AvatarIllustration member={member} className="h-full w-full" />
             </span>
             <span className="min-w-0">
@@ -135,7 +138,7 @@ export function HangingCard({ member }: HangingCardProps) {
           </p>
           <p className="mt-2 text-[12px] leading-snug text-ink/80">{member.bio}</p>
 
-          <p className="mt-3 font-mono text-[9px] tracking-[0.16em] text-ink-muted uppercase">Selected Research</p>
+          <p className="mt-3 font-mono text-[9px] tracking-[0.16em] text-ink-muted uppercase">Fokus Tugas</p>
           <ul className="mt-1 space-y-0.5 text-[12px] font-medium">
             {member.research.map((r) => (
               <li key={r} className="flex items-center gap-1.5">
@@ -147,7 +150,7 @@ export function HangingCard({ member }: HangingCardProps) {
 
           <div className="mt-auto flex items-end justify-between gap-3 pt-3">
             <div className="min-w-0">
-              <p className="font-mono text-[9px] tracking-[0.16em] text-ink-muted uppercase">Let&apos;s Connect</p>
+              <p className="font-mono text-[9px] tracking-[0.16em] text-ink-muted uppercase">Kontak</p>
               <a
                 href={`mailto:${member.email}`}
                 onClick={(e) => e.stopPropagation()}
@@ -159,7 +162,7 @@ export function HangingCard({ member }: HangingCardProps) {
             </div>
             <div className="flex shrink-0 flex-col items-center">
               <QrCode value={`mailto:${member.email}`} className="h-[68px] w-[68px] rounded-md shadow-sm" />
-              <span className="mt-1 font-mono text-[8px] tracking-[0.2em] text-ink">SCAN ME</span>
+              <span className="mt-1 font-mono text-[8px] tracking-[0.2em] text-ink">PINDAI QR</span>
             </div>
           </div>
           <span className="holo-glint" />

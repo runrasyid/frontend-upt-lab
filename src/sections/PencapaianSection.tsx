@@ -7,11 +7,11 @@ function formatMetric(value: number, decimals: number, suffix: string) {
   const formatted =
     decimals > 0
       ? value.toFixed(decimals)
-      : Math.round(value).toLocaleString('en-US');
+      : Math.round(value).toLocaleString('id-ID');
   return `${formatted}${suffix}`;
 }
 
-export function MetricsSection() {
+export function PencapaianSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const valueRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
@@ -59,27 +59,28 @@ export function MetricsSection() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="impact" className="relative z-20 px-5 py-24 md:px-10 md:py-36">
+    <section ref={sectionRef} id="pencapaian" className="relative z-20 px-5 py-24 md:px-10 md:py-36">
       <div className="mx-auto max-w-[1400px]">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
             <p className="eyebrow flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-              04 &middot; Measurable Impact
+              04 &middot; Pencapaian &amp; Kontribusi
             </p>
             <KineticHeadline
               className="display mt-4 text-[clamp(2.2rem,5.2vw,4.6rem)] text-ink"
               lines={[
-                'We drive real measurable',
-                'outcomes for research',
+                'Kontribusi nyata dalam',
+                'menjaga kualitas',
                 <>
-                  &amp; <span className="text-accent">innovation.</span>
+                  sarana <span className="text-accent">akademik.</span>
                 </>,
               ]}
             />
           </div>
           <p className="text-[14.5px] leading-relaxed text-ink-muted md:col-span-4 md:pb-2 md:text-right">
-            Tracked continuously across compute utilization, bench availability and verified research output.
+            Komitmen berkelanjutan UPT Laboratorium Institut Widya Pratama dalam mendukung kesiapan perangkat, jaringan, dan layanan
+            sivitas akademika.
           </p>
         </div>
 
@@ -88,7 +89,7 @@ export function MetricsSection() {
             <article
               key={m.label}
               data-metric-card
-              className="card-light flex min-h-[210px] flex-col justify-between rounded-[26px] bg-white/88 p-6 backdrop-blur-md transition-[transform,box-shadow] duration-500 hover:-translate-y-1.5 hover:shadow-lift md:min-h-[245px] md:p-7"
+              className="card-light flex min-h-[210px] flex-col justify-between rounded-[26px] bg-surface/88 p-6 backdrop-blur-md transition-[transform,box-shadow] duration-500 hover:-translate-y-1.5 hover:shadow-lift md:min-h-[245px] md:p-7"
             >
               <div className="flex items-center justify-between font-mono text-[10.5px] tracking-[0.16em] text-ink-muted uppercase">
                 <span>0{i + 1}</span>

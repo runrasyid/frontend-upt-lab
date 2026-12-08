@@ -8,7 +8,7 @@ import {
   type StageKeyframe,
 } from '../three/stageState';
 
-/** Viewport heights the Process section stays pinned for (shared with ProcessSection). */
+/** Viewport heights the Pembinaan section stays pinned for (shared with PembinaanSection). */
 export const PROCESS_PIN_VH = 2.4;
 
 interface Segment {
@@ -68,19 +68,19 @@ export function useScrollChoreography(containerRef: RefObject<HTMLElement | null
 
           const vh = () => window.innerHeight;
 
-          segment(K.hero, K.pillars, '#pillars', 'top bottom', 'top 20%');
-          segment(K.pillars, K.labs, '#labs', 'top 90%', 'top top');
-          segment(K.labs, processA, '#process', 'top bottom', 'top top');
-          segment(processA, processB, '#process', 'top top', () => `+=${vh() * PROCESS_PIN_VH * 0.42}`);
+          segment(K.hero, K.pillars, '#tentang', 'top bottom', 'top 20%');
+          segment(K.pillars, K.labs, '#layanan', 'top 90%', 'top top');
+          segment(K.labs, processA, '#pembinaan', 'top bottom', 'top top');
+          segment(processA, processB, '#pembinaan', 'top top', () => `+=${vh() * PROCESS_PIN_VH * 0.42}`);
           segment(
             processB,
             processC,
-            '#process',
+            '#pembinaan',
             () => `top top-=${vh() * PROCESS_PIN_VH * 0.5}`,
             () => `+=${vh() * PROCESS_PIN_VH * 0.42}`,
           );
-          segment(processC, K.metrics, '#impact', 'top bottom', 'top 15%');
-          segment(K.metrics, K.hidden, '#team', 'top bottom', 'top 45%');
+          segment(processC, K.metrics, '#pencapaian', 'top bottom', 'top 15%');
+          segment(K.metrics, K.hidden, '#pengelola', 'top bottom', 'top 45%');
 
           const compose = () => {
             let active = segments[0];

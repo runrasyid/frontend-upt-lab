@@ -14,7 +14,7 @@ function wireY(t: number) {
 
 const DESKTOP_X_STOPS = [0.118, 0.373, 0.627, 0.882];
 
-export function TeamCardsSection() {
+export function PengelolaSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const desktopStageRef = useRef<HTMLDivElement>(null);
   const mobilePinRef = useRef<HTMLDivElement>(null);
@@ -95,8 +95,8 @@ export function TeamCardsSection() {
   return (
     <section
       ref={sectionRef}
-      id="team"
-      className="relative z-20 bg-gradient-to-b from-canvas via-[#ECEEF2] to-canvas px-5 pt-28 pb-24 md:px-10 md:pt-36 md:pb-32"
+      id="pengelola"
+      className="relative z-20 bg-gradient-to-b from-canvas via-canvas-2 to-canvas px-5 pt-28 pb-24 md:px-10 md:pt-36 md:pb-32"
     >
       <div className="mx-auto max-w-[1400px]">
         {/* Section Header */}
@@ -104,21 +104,21 @@ export function TeamCardsSection() {
           <div className="md:col-span-7">
             <p className="eyebrow flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-              UPT LABORATORIUM &middot; THE PEOPLE
+              UPT LABORATORIUM &middot; STRUKTUR PENGELOLA
             </p>
             <KineticHeadline
               className="display mt-4 text-[clamp(2.35rem,5.4vw,4.8rem)] text-ink"
-              lines={['Meet the people', <span className="text-accent">behind the lab.</span>]}
+              lines={['Struktur Pengelola', <span className="text-accent">UPT Laboratorium.</span>]}
             />
           </div>
           <div className="md:col-span-5 md:justify-self-end md:text-right">
-            <p className="max-w-[23rem] text-[14.5px] leading-relaxed text-ink-muted md:ml-auto">
-              Different disciplines, shared precision. The four leads keeping twelve laboratories calibrated, open and running at
-              research grade.
+            <p className="max-w-[24rem] text-[14.5px] leading-relaxed text-ink-muted md:ml-auto">
+              Dikelola oleh tenaga kependidikan yang berdedikasi dalam menjamin kelancaran administrasi, operasional, serta
+              pemeliharaan teknis laboratorium.
             </p>
             <p className="eyebrow mt-3 inline-flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-              04 LEADS, ONE LAB
+              04 PENGELOLA, SATU UNIT
             </p>
           </div>
         </div>
@@ -135,7 +135,7 @@ export function TeamCardsSection() {
             <path
               d="M 0 18 Q 700 84 1400 18"
               fill="none"
-              stroke="#111214"
+              stroke="var(--color-ink)"
               strokeOpacity="0.22"
               strokeWidth="1.8"
             />
@@ -144,8 +144,8 @@ export function TeamCardsSection() {
               const cy = wireY(t);
               return (
                 <g key={i}>
-                  <circle cx={cx} cy={cy} r="4.5" fill="#7E7CA8" />
-                  <circle cx={cx} cy={cy} r="2" fill="#FFFFFF" />
+                  <circle cx={cx} cy={cy} r="4.5" fill="var(--color-accent)" />
+                  <circle cx={cx} cy={cy} r="2" fill="var(--color-surface)" />
                 </g>
               );
             })}
@@ -183,7 +183,7 @@ export function TeamCardsSection() {
         {/* MOBILE (< 768px): 1 centered hanging card at a time, pinned horizontal scroll slide */}
         <div ref={mobilePinRef} className="relative mt-8 flex min-h-[100svh] flex-col justify-center overflow-hidden py-16 md:hidden">
           <div className="mb-4 flex items-center justify-between">
-            <span className="eyebrow">SCROLL TO SLIDE &middot; TAP TO FLIP</span>
+            <span className="eyebrow">GULIR UNTUK GESER &middot; KETUK UNTUK MEMBALIK</span>
             <span
               ref={mobileCounterRef}
               className="glass-pill rounded-full px-3.5 py-1 font-mono text-[11px] font-semibold tracking-[0.14em] text-ink"
@@ -200,9 +200,9 @@ export function TeamCardsSection() {
               preserveAspectRatio="none"
               aria-hidden="true"
             >
-              <path d="M -10 12 Q 200 50 410 12" fill="none" stroke="#111214" strokeOpacity="0.25" strokeWidth="1.8" />
-              <circle cx="200" cy="31" r="4.5" fill="#7E7CA8" />
-              <circle cx="200" cy="31" r="2" fill="#FFFFFF" />
+              <path d="M -10 12 Q 200 50 410 12" fill="none" stroke="var(--color-ink)" strokeOpacity="0.25" strokeWidth="1.8" />
+              <circle cx="200" cy="31" r="4.5" fill="var(--color-accent)" />
+              <circle cx="200" cy="31" r="2" fill="var(--color-surface)" />
             </svg>
 
             <div className="-mt-6 overflow-hidden pt-1 pb-6">
@@ -242,8 +242,8 @@ export function TeamCardsSection() {
 
         {/* Section micro-footer */}
         <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6 md:mt-16">
-          <span className="eyebrow">THE PEOPLE MAKE THE LAB.</span>
-          <span className="eyebrow">HOVER TO SHIMMER &middot; CLICK / TAP TO FLIP</span>
+          <span className="eyebrow">DEDIKASI UNTUK LAYANAN LABORATORIUM.</span>
+          <span className="eyebrow">ARAHKAN KURSOR &middot; KLIK / KETUK UNTUK MEMBALIK</span>
         </div>
       </div>
     </section>

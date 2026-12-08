@@ -56,7 +56,7 @@ function StageLoader() {
         <span className="relative h-1 w-16 overflow-hidden rounded-full bg-ink/10">
           <span className="absolute inset-y-0 left-0 bg-accent transition-[width] duration-300" style={{ width: `${progress}%` }} />
         </span>
-        LOADING 3D STAGE {Math.round(progress)}%
+        MEMUAT VISUAL 3D {Math.round(progress)}%
       </div>
     </div>
   );

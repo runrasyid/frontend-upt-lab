@@ -33,7 +33,7 @@ export function AvatarIllustration({ member, className = '' }: AvatarIllustratio
       className={className}
       preserveAspectRatio="xMidYMid slice"
       role="img"
-      aria-label={`Illustrated portrait of ${member.name}`}
+      aria-label={`Ilustrasi potret ${member.name}`}
     >
       <defs>
         <radialGradient id={`bg-${uid}`} cx="0.3" cy="0.2" r="0.9">

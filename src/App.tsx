@@ -3,13 +3,13 @@ import { initSmoothScroll } from './animations/smoothScroll';
 import { useScrollChoreography } from './animations/useScrollChoreography';
 import { LaptopStage } from './three/LaptopStage';
 import { Navbar } from './components/Navbar';
-import { HeroSection } from './sections/HeroSection';
-import { PillarsSection } from './sections/PillarsSection';
-import { HorizontalLabsSection } from './sections/HorizontalLabsSection';
-import { ProcessSection } from './sections/ProcessSection';
-import { MetricsSection } from './sections/MetricsSection';
-import { TeamCardsSection } from './sections/TeamCardsSection';
-import { FooterCtaSection } from './sections/FooterCtaSection';
+import { BerandaSection } from './sections/BerandaSection';
+import { TentangSection } from './sections/TentangSection';
+import { LayananSection } from './sections/LayananSection';
+import { PembinaanSection } from './sections/PembinaanSection';
+import { PencapaianSection } from './sections/PencapaianSection';
+import { PengelolaSection } from './sections/PengelolaSection';
+import { DaftarFooterSection } from './sections/DaftarFooterSection';
 
 export function App() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -25,14 +25,14 @@ export function App() {
       <LaptopStage />
       <Navbar />
       <main>
-        <HeroSection />
-        <PillarsSection />
-        <HorizontalLabsSection />
-        <ProcessSection />
-        <MetricsSection />
-        <TeamCardsSection />
+        <BerandaSection />
+        <TentangSection />
+        <LayananSection />
+        <PembinaanSection />
+        <PencapaianSection />
+        <PengelolaSection />
       </main>
-      <FooterCtaSection />
+      <DaftarFooterSection />
     </div>
   );
 }

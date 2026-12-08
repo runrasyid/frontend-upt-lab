@@ -1,12 +1,13 @@
 export const divisions = [
-  'AI Computing',
-  'Robotics',
-  'IoT Systems',
-  'Photonics',
-  'Cyber Lab',
-  'Digital Fabrication',
-  'Embedded Systems',
-  'Data Science',
+  'Lab Komputer',
+  'Lab Bahasa',
+  'Instalasi Software',
+  'Maintenance Lab',
+  'Jaringan Komputer',
+  'Kelistrikan Dasar',
+  'Asistensi Dosen',
+  'Pembinaan PKL',
+  'Pelatihan Hardware & Software',
 ] as const;
 
 export interface Pillar {
@@ -21,26 +22,26 @@ export interface Pillar {
 export const pillars: Pillar[] = [
   {
     index: '01',
-    title: 'Precision',
-    lead: 'Calibrated research-grade instrumentation.',
-    body: 'Every bench, sensor and compute node is traceably calibrated, logged and maintained against published tolerances.',
-    points: ['ISO-aligned calibration cycles', 'Instrument health telemetry'],
+    title: 'Layanan Mahasiswa',
+    lead: 'Layanan Mahasiswa & Asistensi Dosen',
+    body: 'Penanganan kendala perangkat lunak maupun perangkat keras pada laptop atau komputer mahasiswa, fasilitasi instalasi software mata kuliah, serta pendampingan dosen selama proses perkuliahan berlangsung.',
+    points: ['Instalasi & troubleshooting software', 'Asistensi dosen saat perkuliahan'],
     tone: 'light',
   },
   {
     index: '02',
-    title: 'Research-Driven',
-    lead: 'Built for academic breakthroughs & industry prototyping.',
-    body: 'Infrastructure is planned around active research agendas, so theses, grants and industry pilots share one reliable foundation.',
-    points: ['Grant-ready documentation', 'Industry prototyping tracks'],
+    title: 'Infrastruktur',
+    lead: 'Pemeliharaan Infrastruktur & Jaringan',
+    body: 'Pengelolaan rutin laboratorium komputer sebagai fokus utama beserta laboratorium bahasa, maintenance berkala perangkat, praktik langsung penanganan kendala jaringan komputer, hingga perbaikan kelistrikan dasar seperti stopkontak.',
+    points: ['Maintenance rutin lab komputer & bahasa', 'Penanganan jaringan & kelistrikan dasar'],
     tone: 'dark',
   },
   {
     index: '03',
-    title: 'Open Access',
-    lead: 'Seamless booking and collaborative lab workflows.',
-    body: 'Reserve equipment, request compute hours and invite collaborators from one transparent scheduling workflow.',
-    points: ['Online slot booking', 'Shared project workspaces'],
+    title: 'Pengembangan SDM',
+    lead: 'Pembinaan & Pengembangan Kompetensi',
+    body: 'Mendidik dan membimbing peserta Praktik Kerja Lapangan (PKL) yang magang di Kampus Institut Widya Pratama, serta mengadakan pelatihan internal hardware dan software guna membentuk hardskill dan softskill anggota.',
+    points: ['Bimbingan peserta PKL kampus', 'Pelatihan internal hardware & software'],
     tone: 'light',
   },
 ];
@@ -59,61 +60,61 @@ export interface Facility {
 export const facilities: Facility[] = [
   {
     index: '01',
-    title: 'High-Performance Computing & AI Lab',
-    short: 'HPC / AI',
-    status: 'Online',
-    capacity: '48 seats',
+    title: 'Manajemen Lab Komputer & Bahasa',
+    short: 'LAB KOMPUTER',
+    status: 'Aktif',
+    capacity: 'Fokus Utama',
     description:
-      'GPU clusters and managed research environments for model training, simulation and large-scale data processing.',
+      'Pengelolaan dan pemeliharaan berkala (maintenance) laboratorium komputer sebagai prioritas utama beserta laboratorium bahasa untuk menjamin perangkat selalu siap digunakan dalam kegiatan praktikum.',
     specs: [
-      { label: 'Compute', value: '32x NVIDIA H100 GPU' },
-      { label: 'Storage', value: '1.2 PB parallel FS' },
-      { label: 'Fabric', value: '400 Gb/s InfiniBand' },
+      { label: 'Fokus', value: 'Lab Komputer & Bahasa' },
+      { label: 'Perawatan', value: 'Maintenance berkala' },
+      { label: 'Kesiapan', value: 'Perangkat siap pakai' },
     ],
     visual: 'compute',
   },
   {
     index: '02',
-    title: 'Embedded Systems & IoT Prototyping Lab',
-    short: 'IoT',
-    status: 'Online',
-    capacity: '36 benches',
+    title: 'Penanganan Jaringan & Kelistrikan Dasar',
+    short: 'INFRASTRUKTUR',
+    status: 'Siaga',
+    capacity: 'Praktik Langsung',
     description:
-      'From breadboard to field pilot: microcontroller benches, RF test gear and sensor fleets for connected device research.',
+      'Praktik langsung mengatasi gangguan jaringan komputer di lingkungan laboratorium serta melakukan perbaikan teknis kelistrikan dasar (seperti stopkontak) apabila masih dapat diatasi secara aman.',
     specs: [
-      { label: 'Benches', value: '36 ESD-safe stations' },
-      { label: 'RF', value: 'LoRa / NB-IoT / BLE test' },
-      { label: 'Tools', value: 'Logic & spectrum analyzers' },
-    ],
-    visual: 'iot',
-  },
-  {
-    index: '03',
-    title: 'Cybersecurity & Network Simulation Arena',
-    short: 'Cyber',
-    status: 'Restricted',
-    capacity: '24 seats',
-    description:
-      'An isolated cyber range for red-blue exercises, protocol fuzzing and enterprise-scale network emulation.',
-    specs: [
-      { label: 'Range', value: 'Air-gapped cyber range' },
-      { label: 'Emulation', value: '2,000+ virtual nodes' },
-      { label: 'SOC', value: 'Live SIEM dashboards' },
+      { label: 'Jaringan', value: 'Troubleshooting LAN/Wi-Fi' },
+      { label: 'Kelistrikan', value: 'Perbaikan stopkontak' },
+      { label: 'Tindakan', value: 'Penanganan langsung' },
     ],
     visual: 'network',
   },
   {
-    index: '04',
-    title: 'Digital Fabrication & Instrumentation Lab',
-    short: 'Fab',
-    status: 'Online',
-    capacity: '18 stations',
+    index: '03',
+    title: 'Dukungan Mahasiswa & Asistensi Perkuliahan',
+    short: 'AKADEMIK',
+    status: 'Aktif',
+    capacity: 'Mahasiswa & Dosen',
     description:
-      'Precision fabrication and metrology for enclosures, fixtures and research instruments built in-house.',
+      'Layanan penyelesaian kendala (troubleshooting) laptop atau komputer mahasiswa—terutama instalasi software perkuliahan—serta berperan aktif sebagai asisten dosen pada saat jam kuliah berlangsung.',
     specs: [
-      { label: 'Additive', value: 'SLA / FDM / SLS printers' },
-      { label: 'Subtractive', value: '5-axis CNC, fiber laser' },
-      { label: 'Metrology', value: 'CMM, 3D scanning' },
+      { label: 'Mahasiswa', value: 'Instalasi & perbaikan' },
+      { label: 'Kelas', value: 'Asistensi dosen' },
+      { label: 'Dukungan', value: 'Hardware & software' },
+    ],
+    visual: 'iot',
+  },
+  {
+    index: '04',
+    title: 'Pembinaan PKL & Pelatihan Internal UPT',
+    short: 'KOMPETENSI',
+    status: 'Terjadwal',
+    capacity: 'PKL & Anggota',
+    description:
+      'Mendidik peserta PKL yang magang di Kampus Institut Widya Pratama, disertai pelatihan rutin hardware dan software bagi anggota UPT agar saling mengerti, bijak mengatasi masalah, serta meraih hardskill dan softskill.',
+    specs: [
+      { label: 'Magang', value: 'Pembinaan anak PKL' },
+      { label: 'Pelatihan', value: 'Hardware & software' },
+      { label: 'Capaian', value: 'Hardskill & softskill' },
     ],
     visual: 'fabrication',
   },
@@ -129,21 +130,21 @@ export interface ProcessStep {
 export const processSteps: ProcessStep[] = [
   {
     index: '01',
-    title: 'Consultation & Proposal',
-    body: 'We scope your research question, map the required instruments and agree on a timeline, budget and data plan.',
-    meta: 'Week 0 - 1',
+    title: 'Praktik Teknis Langsung',
+    body: 'Anggota UPT terjun langsung menangani pemeliharaan laboratorium komputer, perbaikan jaringan komputer, kelistrikan dasar seperti stopkontak, serta troubleshooting dan instalasi software perangkat mahasiswa.',
+    meta: 'Operasional',
   },
   {
     index: '02',
-    title: 'Setup & Calibration',
-    body: 'Our engineers configure environments, calibrate equipment and validate baselines before your first run.',
-    meta: 'Week 1 - 2',
+    title: 'Asistensi & Bimbingan Magang',
+    body: 'Mendampingi dosen sebagai asisten pada waktu perkuliahan sekaligus mendidik peserta PKL yang magang di Institut Widya Pratama agar memahami standar operasional kerja kampus.',
+    meta: 'Akademik & PKL',
   },
   {
     index: '03',
-    title: 'Execution & Validation',
-    body: 'Experiments run with continuous monitoring, versioned data capture and an independent validation report.',
-    meta: 'Ongoing',
+    title: 'Penguatan Hardskill & Softskill',
+    body: 'Melalui pelatihan internal hardware dan software, setiap anggota dilatih menguasai keahlian teknis yang matang serta menumbuhkan rasa saling mengerti, komunikasi efektif, dan sikap bijak dalam memecahkan masalah.',
+    meta: 'Pelatihan Internal',
   },
 ];
 
@@ -156,11 +157,12 @@ export interface Metric {
   note: string;
 }
 
+/** Sesuaikan nilai placeholder berikut dengan data aktual UPT Laboratorium Institut Widya Pratama. */
 export const metrics: Metric[] = [
-  { value: 200, decimals: 0, suffix: '+', label: 'Active Research Projects', note: 'Across 9 faculties' },
-  { value: 99.4, decimals: 1, suffix: '%', label: 'Lab System Uptime', note: 'Rolling 12 months' },
-  { value: 12, decimals: 0, suffix: '', label: 'Specialized Laboratories', note: 'Under one roof' },
-  { value: 4500, decimals: 0, suffix: '+', label: 'Students & Researchers', note: 'Served every year' },
+  { value: 120, decimals: 0, suffix: '+', label: 'Unit Komputer Terkelola', note: 'Maintenance rutin' },
+  { value: 6, decimals: 0, suffix: '', label: 'Ruang Lab Komputer & Bahasa', note: 'Institut Widya Pratama' },
+  { value: 500, decimals: 0, suffix: '+', label: 'Peserta PKL & Mahasiswa Terbantu', note: 'Layanan & pembinaan' },
+  { value: 99, decimals: 0, suffix: '%', label: 'Kesiapan Perangkat & Jaringan', note: 'Operasional praktikum' },
 ];
 
 export interface TeamMember {
@@ -183,15 +185,16 @@ export interface TeamMember {
   avatar: 'adrian' | 'clara' | 'rafi' | 'nadia';
 }
 
+/** Sesuaikan nama lengkap, gelar, lokasi ruang, dan email placeholder di bawah dengan data aktual pengelola. */
 export const team: TeamMember[] = [
   {
     id: '01',
-    name: 'Dr. Adrian Kusuma',
-    role: 'Head of Laboratory',
-    location: 'Building A, Level 3',
-    bio: 'Leads the lab strategy and research partnerships, bridging academic programs with national industry pilots.',
-    research: ['Research Infrastructure', 'Industry Partnerships'],
-    email: 'adrian.kusuma@uptlab.ac.id',
+    name: '[Nama Kepala UPT & Gelar]',
+    role: 'Kepala UPT Laboratorium',
+    location: 'Ruang UPT Lab, Institut Widya Pratama',
+    bio: 'Bertanggung jawab atas kebijakan operasional, penjaminan mutu layanan laboratorium, serta pengarahan program pembinaan internal dan PKL.',
+    research: ['Kebijakan & Mutu Lab', 'Pengarahan Pembinaan & PKL'],
+    email: 'kepala.uptlab@iwima.ac.id',
     tilt: -2.5,
     drop: 34,
     palette: { bg: '#D9D6EE', skin: '#D9A77F', hair: '#1E1E24', top: '#33353C', accent: '#5B598A' },
@@ -199,12 +202,12 @@ export const team: TeamMember[] = [
   },
   {
     id: '02',
-    name: 'Clara Wijaya',
-    role: 'AI & HPC Lead',
-    location: 'HPC Wing, Level 2',
-    bio: 'Runs the GPU cluster roadmap and helps research teams scale models from notebook to multi-node training.',
-    research: ['Distributed Training', 'Scientific ML'],
-    email: 'clara.wijaya@uptlab.ac.id',
+    name: '[Nama Staf Adm. I & Gelar]',
+    role: 'Staf Administrasi I',
+    location: 'Meja Layanan UPT, Institut Widya Pratama',
+    bio: 'Mengelola penjadwalan ruang laboratorium, koordinasi asistensi perkuliahan, serta layanan administrasi bagi dosen dan mahasiswa.',
+    research: ['Penjadwalan Ruang Lab', 'Koordinasi Asistensi Dosen'],
+    email: 'adm1.uptlab@iwima.ac.id',
     tilt: 1.8,
     drop: 78,
     palette: { bg: '#F3D9C8', skin: '#E7B892', hair: '#2A211E', top: '#C9CCD3', accent: '#B0715A' },
@@ -212,12 +215,12 @@ export const team: TeamMember[] = [
   },
   {
     id: '03',
-    name: 'Rafi Pratama',
-    role: 'IoT & Hardware Architect',
-    location: 'Prototyping Lab, Level 1',
-    bio: 'Designs sensor platforms and embedded stacks, turning field requirements into robust connected hardware.',
-    research: ['Edge Sensing', 'Low-Power Networks'],
-    email: 'rafi.pratama@uptlab.ac.id',
+    name: '[Nama Staf Adm. II & Gelar]',
+    role: 'Staf Administrasi II',
+    location: 'Ruang Inventaris UPT, Institut Widya Pratama',
+    bio: 'Menangani pendataan inventaris aset lab komputer dan bahasa, administrasi peserta PKL, serta dokumentasi pendaftaran anggota UPT.',
+    research: ['Inventaris Aset Lab', 'Administrasi PKL & Anggota'],
+    email: 'adm2.uptlab@iwima.ac.id',
     tilt: -1.2,
     drop: 46,
     palette: { bg: '#CFE6DC', skin: '#C58F68', hair: '#18171B', top: '#6F7D63', accent: '#4E7266' },
@@ -225,12 +228,12 @@ export const team: TeamMember[] = [
   },
   {
     id: '04',
-    name: 'Nadia Putri',
-    role: 'Lab Operations & QA',
-    location: 'Operations Desk, Level 1',
-    bio: 'Keeps every instrument calibrated and every booking on time, owning safety, quality and audit readiness.',
-    research: ['Quality Systems', 'Lab Safety'],
-    email: 'nadia.putri@uptlab.ac.id',
+    name: '[Nama Teknisi & Gelar]',
+    role: 'Teknisi Laboratorium',
+    location: 'Lab Komputer, Institut Widya Pratama',
+    bio: 'Bertanggung jawab atas pemeliharaan perangkat keras dan lunak, penanganan kendala jaringan komputer, serta perbaikan teknis kelistrikan dasar.',
+    research: ['Maintenance Hardware & Software', 'Jaringan & Kelistrikan Dasar'],
+    email: 'teknisi.uptlab@iwima.ac.id',
     tilt: 2.4,
     drop: 64,
     palette: { bg: '#CFE0F0', skin: '#DDAE88', hair: '#5E6F8F', top: '#2B3550', accent: '#4F6A93' },
@@ -239,8 +242,8 @@ export const team: TeamMember[] = [
 ];
 
 export const navLinks = [
-  { label: 'Labs', href: '#labs' },
-  { label: 'Process', href: '#process' },
-  { label: 'Impact', href: '#impact' },
-  { label: 'Team', href: '#team' },
+  { label: 'Tentang', href: '#tentang' },
+  { label: 'Layanan', href: '#layanan' },
+  { label: 'Pembinaan', href: '#pembinaan' },
+  { label: 'Pengelola', href: '#pengelola' },
 ] as const;

@@ -60,11 +60,11 @@ function drawScreen(ctx: CanvasRenderingContext2D) {
   ctx.arc(34, 26, 5, 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = '#C9CED6';
-  ctx.fillText('UPT LAB  \u00B7  SYSTEM READY', 50, 27);
+  ctx.fillText('UPT LAB  \u00B7  SISTEM SIAP', 50, 27);
 
   ctx.textAlign = 'right';
   ctx.fillStyle = '#7E8591';
-  ctx.fillText('NODE 07  \u00B7  -6.9147, 107.6098', w - 30, 27);
+  ctx.fillText('INSTITUT WIDYA PRATAMA', w - 30, 27);
 
   // Corner brackets (HUD)
   ctx.strokeStyle = 'rgba(200, 204, 230, 0.35)';
@@ -89,11 +89,11 @@ function drawScreen(ctx: CanvasRenderingContext2D) {
 
   // Main headline
   ctx.fillStyle = 'rgba(248, 249, 250, 0.72)';
-  ctx.font = `500 74px ${DISPLAY_FONT}`;
-  ctx.fillText('welcome to', w / 2, 278);
+  ctx.font = `500 68px ${DISPLAY_FONT}`;
+  ctx.fillText('selamat datang di', w / 2, 278);
 
   ctx.fillStyle = '#F8F9FA';
-  ctx.font = `700 86px ${DISPLAY_FONT}`;
+  ctx.font = `700 84px ${DISPLAY_FONT}`;
   const line2 = 'upt laboratorium';
   ctx.fillText(line2, w / 2 - 14, 372);
   const lineWidth = ctx.measureText(line2).width;
@@ -105,14 +105,14 @@ function drawScreen(ctx: CanvasRenderingContext2D) {
   // Sub label
   ctx.font = `400 19px ${MONO_FONT}`;
   ctx.fillStyle = '#8A919C';
-  ctx.fillText('precision infrastructure for next-gen research', w / 2, 446);
+  ctx.fillText('pelaksana teknis lab komputer & bahasa', w / 2, 446);
 
   // Bottom telemetry
   ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
   ctx.fillRect(0, h - 64, w, 1);
   ctx.font = `500 16px ${MONO_FONT}`;
   ctx.textAlign = 'left';
-  const chips = ['GPU  32 / 32', 'UPTIME  99.4%', 'LABS  12 ONLINE'];
+  const chips = ['LAB KOMPUTER', 'JARINGAN AKTIF', 'KESIAPAN 99%'];
   let cx = 34;
   for (const chip of chips) {
     const tw = ctx.measureText(chip).width + 28;

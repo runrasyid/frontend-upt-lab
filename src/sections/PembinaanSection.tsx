@@ -4,7 +4,7 @@ import { KineticHeadline } from '../components/KineticHeadline';
 import { PROCESS_PIN_VH } from '../animations/useScrollChoreography';
 import { gsap, prefersReducedMotion } from '../animations/smoothScroll';
 
-export function ProcessSection() {
+export function PembinaanSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const stepRefs = useRef<(HTMLElement | null)[]>([]);
   const barRef = useRef<HTMLDivElement>(null);
@@ -21,7 +21,7 @@ export function ProcessSection() {
         node.classList.toggle('is-done', i < activeIndex);
       });
       if (labelRef.current) {
-        labelRef.current.textContent = `STEP 0${activeIndex + 1} / 0${processSteps.length}`;
+        labelRef.current.textContent = `TAHAP 0${activeIndex + 1} / 0${processSteps.length}`;
       }
     };
 
@@ -31,59 +31,63 @@ export function ProcessSection() {
 
     const ctx = gsap.context(() => {
       let lastIndex = 0;
-      gsap.to({}, {
-        duration: 1,
-        scrollTrigger: {
-          trigger: section,
-          start: 'top top',
-          end: () => `+=${window.innerHeight * PROCESS_PIN_VH}`,
-          pin: true,
-          scrub: 1,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            if (barRef.current) {
-              barRef.current.style.transform = `scaleX(${self.progress.toFixed(4)})`;
-            }
-            const nextIndex = Math.min(processSteps.length - 1, Math.floor(self.progress * processSteps.length));
-            if (nextIndex !== lastIndex) {
-              lastIndex = nextIndex;
-              applyStep(nextIndex);
-            }
+      gsap.to(
+        {},
+        {
+          duration: 1,
+          scrollTrigger: {
+            trigger: section,
+            start: 'top top',
+            end: () => `+=${window.innerHeight * PROCESS_PIN_VH}`,
+            pin: true,
+            scrub: 1,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              if (barRef.current) {
+                barRef.current.style.transform = `scaleX(${self.progress.toFixed(4)})`;
+              }
+              const nextIndex = Math.min(processSteps.length - 1, Math.floor(self.progress * processSteps.length));
+              if (nextIndex !== lastIndex) {
+                lastIndex = nextIndex;
+                applyStep(nextIndex);
+              }
+            },
           },
         },
-      });
+      );
     }, section);
 
     return () => ctx.revert();
   }, []);
 
   return (
-    <section ref={sectionRef} id="process" className="relative z-20 flex min-h-[100svh] items-center px-5 py-20 md:px-10 md:py-24">
+    <section ref={sectionRef} id="pembinaan" className="relative z-20 flex min-h-[100svh] items-center px-5 py-20 md:px-10 md:py-24">
       <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-6">
         {/* Left: Editorial title & progress */}
         <div className="md:col-span-4">
           <p className="eyebrow flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-            03 &middot; Workflow
+            03 &middot; Fokus Operasional
           </p>
           <KineticHeadline
-            className="display mt-4 text-[clamp(2.3rem,5.2vw,4.6rem)] text-ink"
+            className="display mt-4 text-[clamp(2.2rem,4.8vw,4.2rem)] text-ink"
             lines={[
-              'Our',
+              'Ruang Lingkup',
               <>
-                Process<span className="text-accent">.</span>
+                &amp; Pembinaan<span className="text-accent">.</span>
               </>,
             ]}
           />
           <p className="mt-4 max-w-[22rem] text-[14.5px] leading-relaxed text-ink-muted md:mt-5 md:text-[15.5px]">
-            A clear three-stage cadence from proposal to validated dataset, so researchers spend time on science rather than logistics.
+            Memadukan praktik teknis lapangan dengan pengembangan kapasitas diri untuk menghasilkan layanan laboratorium yang
+            profesional dan berintegritas.
           </p>
 
           <div className="mt-6 max-w-[16rem] md:mt-8">
             <div className="flex items-center justify-between font-mono text-[10.5px] tracking-[0.16em] text-ink-muted uppercase">
-              <span ref={labelRef}>STEP 01 / 03</span>
-              <span>CALIBRATED</span>
+              <span ref={labelRef}>TAHAP 01 / 03</span>
+              <span>TERPADU</span>
             </div>
             <div className="relative mt-2.5 h-[3px] w-full overflow-hidden rounded-full bg-ink/10">
               <div
