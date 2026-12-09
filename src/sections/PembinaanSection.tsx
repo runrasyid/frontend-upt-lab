@@ -14,6 +14,15 @@ export function PembinaanSection() {
     const section = sectionRef.current;
     if (!section) return;
 
+    const totalSteps = processSteps.length;
+    const CLOSE_THRESHOLD = 0.87;
+
+    const getStepForProgress = (progress: number) => {
+      if (progress >= CLOSE_THRESHOLD) return totalSteps;
+      const normalized = progress / CLOSE_THRESHOLD;
+      return Math.min(totalSteps - 1, Math.max(0, Math.floor(normalized * totalSteps)));
+    };
+
     const applyStep = (activeIndex: number) => {
       stepRefs.current.forEach((node, i) => {
         if (!node) return;
@@ -21,7 +30,11 @@ export function PembinaanSection() {
         node.classList.toggle('is-done', i < activeIndex);
       });
       if (labelRef.current) {
-        labelRef.current.textContent = `TAHAP 0${activeIndex + 1} / 0${processSteps.length}`;
+        if (activeIndex >= totalSteps) {
+          labelRef.current.textContent = `SELESAI · 0${totalSteps} / 0${totalSteps}`;
+        } else {
+          labelRef.current.textContent = `TAHAP 0${activeIndex + 1} / 0${totalSteps}`;
+        }
       }
     };
 
@@ -47,10 +60,16 @@ export function PembinaanSection() {
               if (barRef.current) {
                 barRef.current.style.transform = `scaleX(${self.progress.toFixed(4)})`;
               }
-              const nextIndex = Math.min(processSteps.length - 1, Math.floor(self.progress * processSteps.length));
+              const nextIndex = getStepForProgress(self.progress);
               if (nextIndex !== lastIndex) {
                 lastIndex = nextIndex;
                 applyStep(nextIndex);
+              }
+            },
+            onLeave: () => {
+              if (lastIndex !== totalSteps) {
+                lastIndex = totalSteps;
+                applyStep(totalSteps);
               }
             },
           },

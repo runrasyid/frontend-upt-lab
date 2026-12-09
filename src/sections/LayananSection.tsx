@@ -433,29 +433,29 @@ export function LayananSection() {
                     if (wasDraggingRef.current) return;
                     if (!isActive) scrollToCard(idx);
                   }}
-                  className="service-card card-light group flex w-[84vw] max-w-[500px] shrink-0 flex-col justify-between rounded-[26px] bg-surface/95 p-4 backdrop-blur-sm sm:w-[68vw] sm:p-5 md:w-[465px] lg:w-[480px] lg:p-6"
+                  className="service-card card-light group flex w-[82vw] max-w-[460px] shrink-0 flex-col justify-between rounded-[26px] bg-surface/95 p-5 backdrop-blur-sm sm:w-[64vw] md:w-[430px] lg:w-[450px] lg:p-6"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3">
-                      <span className="font-mono text-[24px] leading-none font-semibold tracking-tight text-ink md:text-[30px]">
-                        {lab.index}
-                      </span>
-                      <div className="flex items-center gap-2">
-                        <span className="rounded-full bg-canvas px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.12em] text-ink-muted uppercase">
-                          {lab.capacity}
+                      <div className="flex items-center gap-2.5">
+                        <span className="font-mono text-[22px] leading-none font-semibold tracking-tight text-ink md:text-[26px]">
+                          {lab.index}
                         </span>
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.12em] text-ink uppercase">
-                          <span
-                            className={`h-1.5 w-1.5 rounded-full ${lab.status === 'Aktif' ? 'bg-[#5FAF8C]' : 'bg-accent-deep'}`}
-                          />
-                          {lab.status}
+                        <span className="font-mono text-[10px] tracking-[0.16em] text-ink-muted uppercase">
+                          &middot; {lab.short}
                         </span>
                       </div>
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.12em] text-ink uppercase">
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full ${lab.status === 'Aktif' ? 'bg-[#5FAF8C]' : 'bg-accent-deep'}`}
+                        />
+                        {lab.status}
+                      </span>
                     </div>
 
                     {/* Technical SVG visual with subtle horizontal counter-parallax */}
                     <div
-                      className={`mt-3 h-[clamp(108px,18svh,184px)] w-full overflow-hidden rounded-2xl border border-line ${
+                      className={`mt-3.5 h-[clamp(124px,21svh,196px)] w-full overflow-hidden rounded-2xl border border-line ${
                         lab.visual === 'network' ? 'bg-[#111214]' : 'bg-canvas'
                       }`}
                     >
@@ -464,8 +464,8 @@ export function LayananSection() {
                       </div>
                     </div>
 
-                    <div className="mt-3.5 flex items-start justify-between gap-3">
-                      <h3 className="text-[clamp(1.15rem,1.75vw,1.45rem)] leading-[1.18] font-semibold tracking-tight text-ink">
+                    <div className="mt-4 flex items-start justify-between gap-3">
+                      <h3 className="text-[clamp(1.15rem,1.7vw,1.4rem)] leading-[1.2] font-semibold tracking-tight text-ink">
                         {lab.title}
                       </h3>
                       <span
@@ -477,35 +477,30 @@ export function LayananSection() {
                       </span>
                     </div>
 
-                    <p className="mt-2 line-clamp-3 text-[13.5px] leading-relaxed text-ink-muted lg:line-clamp-none">
-                      {lab.description}
-                    </p>
+                    <p className="mt-2 text-[13.5px] leading-relaxed text-ink-muted">{lab.description}</p>
                   </div>
 
-                  <div className="mt-4 border-t border-line pt-3.5">
-                    <dl className="grid grid-cols-3 gap-2">
-                      {lab.specs.map((spec) => (
-                        <div key={spec.label} className="rounded-xl bg-canvas/75 px-2.5 py-1.5 md:px-3 md:py-2">
-                          <dt className="font-mono text-[9px] tracking-[0.14em] text-ink-muted uppercase">{spec.label}</dt>
-                          <dd className="mt-0.5 text-[11.5px] leading-snug font-semibold text-ink md:text-[12px]">
-                            {spec.value}
-                          </dd>
-                        </div>
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {lab.highlights.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-full bg-canvas px-2.5 py-1 text-[11.5px] font-medium text-ink"
+                        >
+                          {tag}
+                        </span>
                       ))}
-                    </dl>
-                    <div className="mt-3 flex items-center justify-between">
-                      <span className="font-mono text-[10px] tracking-[0.16em] text-ink-muted uppercase">{lab.short}</span>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          scrollToTarget('#daftar');
-                        }}
-                        className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-ink transition-colors hover:text-accent-deep"
-                      >
-                        Ajukan / Daftar <ArrowUpRightIcon size={13} weight="bold" />
-                      </button>
                     </div>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        scrollToTarget('#daftar');
+                      }}
+                      className="ml-auto inline-flex items-center gap-1 text-[12.5px] font-semibold text-ink transition-colors hover:text-accent-deep"
+                    >
+                      Daftar <ArrowUpRightIcon size={13} weight="bold" />
+                    </button>
                   </div>
                 </article>
               );

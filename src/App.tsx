@@ -10,13 +10,11 @@ import { PembinaanSection } from './sections/PembinaanSection';
 import { PencapaianSection } from './sections/PencapaianSection';
 import { PengelolaSection } from './sections/PengelolaSection';
 import { DaftarFooterSection } from './sections/DaftarFooterSection';
+import { OrganisasiUptPage } from './pages/OrganisasiUptPage';
+import { usePathname } from './router';
 
-export function App() {
+function LandingPage() {
   const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    return initSmoothScroll();
-  }, []);
 
   useScrollChoreography(containerRef);
 
@@ -35,6 +33,20 @@ export function App() {
       <DaftarFooterSection />
     </div>
   );
+}
+
+export function App() {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    return initSmoothScroll();
+  }, []);
+
+  if (pathname === '/organisasiupt') {
+    return <OrganisasiUptPage />;
+  }
+
+  return <LandingPage />;
 }
 
 export default App;

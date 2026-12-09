@@ -207,7 +207,25 @@ html.dark {
   /* Hanging cards */
   .hanger {
     transform-origin: 50% 0;
-    will-change: transform;
+    will-change: transform, opacity;
+  }
+  .hanger .card-face {
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.35s ease;
+  }
+  .hanger[data-state='active'] .card-face {
+    border-color: var(--color-accent-deep);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.9) inset,
+      0 32px 64px -20px rgba(54, 58, 72, 0.38),
+      0 0 0 1.5px color-mix(in srgb, var(--color-accent-deep) 65%, transparent);
+  }
+  html.dark .hanger[data-state='active'] .card-face {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.14) inset,
+      0 32px 64px -18px rgba(0, 0, 0, 0.85),
+      0 0 0 1.5px color-mix(in srgb, var(--color-accent) 70%, transparent);
   }
   .card-tilt {
     perspective: 1100px;

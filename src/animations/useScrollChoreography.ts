@@ -9,7 +9,7 @@ import {
 } from '../three/stageState';
 
 /** Viewport heights the Pembinaan section stays pinned for (shared with PembinaanSection). */
-export const PROCESS_PIN_VH = 2.4;
+export const PROCESS_PIN_VH = 2.75;
 
 interface Segment {
   proxy: StageKeyframe;
