@@ -11,6 +11,7 @@ import { PencapaianSection } from './sections/PencapaianSection';
 import { PengelolaSection } from './sections/PengelolaSection';
 import { DaftarFooterSection } from './sections/DaftarFooterSection';
 import { OrganisasiUptPage } from './pages/OrganisasiUptPage';
+import { DashboardPage } from './pages/DashboardPage';
 import { usePathname } from './router';
 
 function LandingPage() {
@@ -41,6 +42,10 @@ export function App() {
   useEffect(() => {
     return initSmoothScroll();
   }, []);
+
+  if (pathname === '/dashboard') {
+    return <DashboardPage />;
+  }
 
   if (pathname === '/organisasiupt') {
     return <OrganisasiUptPage />;

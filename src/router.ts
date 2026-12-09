@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import { ScrollTrigger, scrollToTarget } from './animations/smoothScroll';
 
 const NAV_EVENT = 'upt:navigate';
@@ -21,6 +21,99 @@ export function navigateTo(path: string) {
   window.requestAnimationFrame(() => {
     ScrollTrigger.refresh();
   });
+}
+
+export function isExternalHref(href: string): boolean {
+  const trimmed = href.trim();
+  return /^(https?:\/\/|mailto:|tel:)/i.test(trimmed);
+}
+
+function scrollToSectionId(hash: string) {
+  if (typeof document === 'undefined') return;
+  const id = hash.replace(/^#/, '').trim();
+  if (!id || id === 'top' || id === 'beranda') {
+    const topEl = id ? document.getElementById(id) : null;
+    if (topEl) {
+      const y = topEl.getBoundingClientRect().top + window.scrollY;
+      scrollToTarget(y);
+    } else {
+      scrollToTarget(0);
+    }
+    return;
+  }
+  const el = document.getElementById(id);
+  if (el) {
+    const y = el.getBoundingClientRect().top + window.scrollY;
+    scrollToTarget(y);
+  }
+}
+
+/**
+ * Safely navigates to an anchor (#tentang), internal SPA route (/organisasiupt),
+ * or external website URL (https://...) without ever throwing selector errors.
+ */
+export function openSmartHref(
+  rawHref: string,
+  options?: { newTab?: boolean; event?: MouseEvent<HTMLElement> },
+) {
+  if (typeof window === 'undefined') return;
+  const href = rawHref.trim();
+  if (!href) return;
+
+  const ev = options?.event;
+  if (ev && (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ('button' in ev && ev.button !== 0))) {
+    return;
+  }
+  ev?.preventDefault();
+
+  const newTab = Boolean(options?.newTab);
+
+  // External URLs (https://, http://, mailto:, tel:)
+  if (isExternalHref(href)) {
+    if (newTab && /^https?:\/\//i.test(href)) {
+      window.open(href, '_blank', 'noopener,noreferrer');
+    } else {
+      window.location.assign(href);
+    }
+    return;
+  }
+
+  // Pure hash (#tentang) or root hash (/#tentang)
+  if (href.startsWith('#') || href.startsWith('/#')) {
+    const hash = href.startsWith('/#') ? href.slice(1) : href;
+    const current = normalizePath(window.location.pathname);
+    if (current !== '/') {
+      navigateTo('/');
+      window.setTimeout(() => scrollToSectionId(hash), 120);
+    } else {
+      scrollToSectionId(hash);
+    }
+    return;
+  }
+
+  // Internal route (/organisasiupt, /)
+  if (href.startsWith('/')) {
+    if (newTab) {
+      window.open(href, '_blank', 'noopener,noreferrer');
+    } else {
+      navigateTo(href);
+    }
+    return;
+  }
+
+  // Domain typed without protocol (e.g. "portal.iwima.ac.id")
+  if (/^[a-z0-9.-]+\.[a-z]{2,}(\/.*)?$/i.test(href)) {
+    const normalizedUrl = `https://${href}`;
+    if (newTab) {
+      window.open(normalizedUrl, '_blank', 'noopener,noreferrer');
+    } else {
+      window.location.assign(normalizedUrl);
+    }
+    return;
+  }
+
+  // Fallback: treat as section id
+  scrollToSectionId(`#${href}`);
 }
 
 export function usePathname(): string {

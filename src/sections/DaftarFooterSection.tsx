@@ -1,13 +1,17 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowUpRightIcon, CheckIcon, ClockIcon, EnvelopeSimpleIcon, MapPinIcon, XIcon } from '@phosphor-icons/react';
 import { KineticHeadline } from '../components/KineticHeadline';
-import { facilities, navLinks } from '../data/labData';
-import { scrollToTarget } from '../animations/smoothScroll';
+import { useDemoDb } from '../hooks/useDemoDb';
+import { isExternalHref, openSmartHref } from '../router';
 
 export function DaftarFooterSection() {
+  const { db } = useDemoDb();
+  const facilities = db.facilities;
+  const navLinks = db.navigation.links;
+  const brandText = db.navigation.brandText || 'UPT LAB';
   const [modalOpen, setModalOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [selectedService, setSelectedService] = useState(facilities[0].title);
+  const [selectedService, setSelectedService] = useState(() => facilities[0]?.title ?? 'Layanan UPT');
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -69,13 +73,11 @@ export function DaftarFooterSection() {
           <div className="md:col-span-5">
             <a
               href="#beranda"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToTarget('#beranda');
-              }}
+              onClick={(e) => openSmartHref('#beranda', { event: e })}
               className="text-[18px] font-extrabold tracking-tight text-ink"
             >
-              UPT LAB<span className="text-accent">.</span>
+              {brandText}
+              <span className="text-accent">.</span>
             </a>
             <p className="mt-3 max-w-[26rem] text-[14px] leading-relaxed text-ink-muted">
               Unit Pelaksana Teknis Laboratorium Komputer dan Bahasa Institut Widya Pratama yang mendukung operasional teknis,
@@ -87,16 +89,18 @@ export function DaftarFooterSection() {
             <p className="eyebrow">Navigasi</p>
             <ul className="mt-4 grid gap-2.5 text-[14px] font-medium text-ink">
               {navLinks.map((link) => (
-                <li key={link.href}>
+                <li key={link.id}>
                   <a
                     href={link.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      scrollToTarget(link.href);
-                    }}
-                    className="transition-colors hover:text-accent-deep"
+                    target={link.newTab ? '_blank' : undefined}
+                    rel={link.newTab ? 'noopener noreferrer' : undefined}
+                    onClick={(e) => openSmartHref(link.href, { newTab: link.newTab, event: e })}
+                    className="inline-flex items-center gap-1 transition-colors hover:text-accent-deep"
                   >
-                    {link.label}
+                    <span className="truncate">{link.label}</span>
+                    {(link.newTab || isExternalHref(link.href)) && (
+                      <ArrowUpRightIcon size={12} weight="bold" className="shrink-0 opacity-70" />
+                    )}
                   </a>
                 </li>
               ))}
@@ -230,7 +234,7 @@ export function DaftarFooterSection() {
                     className="rounded-xl border border-line bg-canvas/70 px-3.5 py-2.5 text-[14px] text-ink outline-none focus:border-accent-deep"
                   >
                     {facilities.map((f) => (
-                      <option key={f.index} value={f.title}>
+                      <option key={f.id} value={f.title}>
                         {f.index} &mdash; {f.title}
                       </option>
                     ))}

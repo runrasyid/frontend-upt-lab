@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useRef, type MouseEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, type MouseEvent } from 'react';
 import { ArrowUpRightIcon, UsersThreeIcon } from '@phosphor-icons/react';
-import { team } from '../data/labData';
 import { KineticHeadline } from '../components/KineticHeadline';
 import { HangingCard } from '../components/HangingCard';
 import { gsap, prefersReducedMotion } from '../animations/smoothScroll';
+import { useDemoDb } from '../hooks/useDemoDb';
 import { navigateTo } from '../router';
 
 /** Quadratic Bezier Y on the catenary wire M 0 18 Q 700 88 1400 18 at normalized x in [0..1]. */
@@ -14,15 +14,15 @@ function wireY(t: number) {
   return (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * y1 + t * t * y2;
 }
 
-/** 5 equal column centers (i + 0.5) / 5 so each vertical string aligns 1:1 with its catenary anchor dot. */
-const DESKTOP_X_STOPS = [0.1, 0.3, 0.5, 0.7, 0.9];
-
-function restZIndex(index: number) {
-  // Subtle natural layering at rest: Kepala UPT (#0) and center cards sit cleanly without harsh clipping
-  return 10 + (team.length - index);
-}
-
 export function PengelolaSection() {
+  const { db } = useDemoDb();
+  const team = db.team;
+
+  const desktopXStops = useMemo(
+    () => team.map((_, idx) => (idx + 0.5) / Math.max(1, team.length)),
+    [team],
+  );
+  const restZIndex = useCallback((index: number) => 10 + (team.length - index), [team.length]);
   const sectionRef = useRef<HTMLElement>(null);
   const desktopStageRef = useRef<HTMLDivElement>(null);
   const hangerRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -111,7 +111,7 @@ export function PengelolaSection() {
       mm.revert();
       ctx.revert();
     };
-  }, []);
+  }, [team]);
 
   /**
    * Lightweight GPU-only hover choreography:
@@ -257,7 +257,7 @@ export function PengelolaSection() {
         });
       }
     });
-  }, []);
+  }, [team]);
 
   const handleStageLeave = useCallback(() => {
     if (activeHoverRef.current === null) return;
@@ -283,7 +283,7 @@ export function PengelolaSection() {
         overwrite: true,
       });
     });
-  }, []);
+  }, [restZIndex, team]);
 
   const handleGoOrganisasi = (e: MouseEvent<HTMLAnchorElement>) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -342,7 +342,7 @@ export function PengelolaSection() {
               strokeOpacity="0.22"
               strokeWidth="1.8"
             />
-            {DESKTOP_X_STOPS.map((t, i) => {
+            {desktopXStops.map((t, i) => {
               const cx = t * 1400;
               const cy = wireY(t);
               return (
@@ -360,10 +360,13 @@ export function PengelolaSection() {
             })}
           </svg>
 
-          {/* 5 equal columns whose centers match DESKTOP_X_STOPS; cards expand ~108% so only outer edges overlap gently */}
-          <div className="grid grid-cols-5 pt-[18px]">
+          {/* Equal columns whose centers match desktopXStops; cards expand ~108% so only outer edges overlap gently */}
+          <div
+            className="grid pt-[18px]"
+            style={{ gridTemplateColumns: `repeat(${Math.max(1, team.length)}, minmax(0, 1fr))` }}
+          >
             {team.map((member, i) => {
-              const yOnWire = wireY(DESKTOP_X_STOPS[i]);
+              const yOnWire = wireY(desktopXStops[i] ?? 0.5);
               const stringLength = Math.max(24, member.drop + 22);
               return (
                 <div key={member.id} className="flex flex-col items-center">

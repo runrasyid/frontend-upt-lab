@@ -8,8 +8,9 @@ import {
   ShieldCheckIcon,
   WaveformIcon,
 } from '@phosphor-icons/react';
-import { facilities, type Facility } from '../data/labData';
+import type { DemoFacility } from '../data/demo.js';
 import { KineticHeadline } from '../components/KineticHeadline';
+import { CustomVisual } from '../components/CustomVisual';
 import {
   gsap,
   ScrollTrigger,
@@ -17,11 +18,13 @@ import {
   scrollByDelta,
   scrollToTarget,
 } from '../animations/smoothScroll';
+import { useDemoDb } from '../hooks/useDemoDb';
+import { openSmartHref } from '../router';
 
 const DWELL = 0.04;
 const GLIDE_SPAN = 1 - DWELL * 2;
 
-function FacilityDiagram({ kind }: { kind: Facility['visual'] }) {
+function FacilityDiagram({ kind }: { kind: DemoFacility['visual'] }) {
   if (kind === 'compute') {
     return (
       <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet" className="h-full w-full" fill="none" aria-hidden="true">
@@ -32,7 +35,6 @@ function FacilityDiagram({ kind }: { kind: Facility['visual'] }) {
         </defs>
         <rect width="320" height="180" fill="var(--color-canvas)" />
         <rect width="320" height="180" fill="url(#grid-hpc)" />
-        {/* Unit workstation racks */}
         {[0, 1, 2, 3].map((col) => (
           <g key={col} transform={`translate(${34 + col * 66}, 32)`}>
             <rect width="52" height="116" rx="8" fill="var(--color-surface)" stroke="var(--color-ink)" strokeOpacity="0.14" />
@@ -55,13 +57,11 @@ function FacilityDiagram({ kind }: { kind: Facility['visual'] }) {
     return (
       <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet" className="h-full w-full" fill="none" aria-hidden="true">
         <rect width="320" height="180" fill="var(--color-canvas)" />
-        {/* Concentric support rings */}
         <circle cx="160" cy="90" r="68" stroke="var(--color-accent)" strokeOpacity="0.25" strokeDasharray="3 5" />
         <circle cx="160" cy="90" r="46" stroke="var(--color-accent)" strokeOpacity="0.42" />
         <circle cx="160" cy="90" r="24" fill="var(--color-surface)" stroke="var(--color-ink)" strokeOpacity="0.18" />
         <rect x="150" y="80" width="20" height="20" rx="4" fill="var(--color-ink)" />
         <rect x="155" y="85" width="10" height="10" rx="2" fill="var(--color-accent)" />
-        {/* Connected client nodes */}
         {[
           [66, 48],
           [254, 48],
@@ -87,7 +87,6 @@ function FacilityDiagram({ kind }: { kind: Facility['visual'] }) {
           <path d="M24 45 H296 M24 90 H296 M24 135 H296" />
           <path d="M80 20 V160 M160 20 V160 M240 20 V160" />
         </g>
-        {/* Shield & signal waveform */}
         <path
           d="M160 34 L208 52 V92 C208 122 186 140 160 150 C134 140 112 122 112 92 V52 Z"
           fill="#1B1D24"
@@ -112,7 +111,6 @@ function FacilityDiagram({ kind }: { kind: Facility['visual'] }) {
   return (
     <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet" className="h-full w-full" fill="none" aria-hidden="true">
       <rect width="320" height="180" fill="var(--color-canvas)" />
-      {/* Isometric module + calibration ticks */}
       <g transform="translate(160, 92)">
         <polygon points="0,-54 64,-22 0,10 -64,-22" fill="var(--color-surface)" stroke="var(--color-ink)" strokeOpacity="0.22" />
         <polygon points="-64,-22 0,10 0,56 -64,24" fill="var(--color-canvas-2)" stroke="var(--color-ink)" strokeOpacity="0.22" />
@@ -130,7 +128,7 @@ function FacilityDiagram({ kind }: { kind: Facility['visual'] }) {
   );
 }
 
-function FacilityIcon({ kind }: { kind: Facility['visual'] }) {
+function FacilityIcon({ kind }: { kind: DemoFacility['visual'] }) {
   if (kind === 'compute') return <CpuIcon size={18} weight="bold" />;
   if (kind === 'iot') return <WaveformIcon size={18} weight="bold" />;
   if (kind === 'network') return <ShieldCheckIcon size={18} weight="bold" />;
@@ -138,6 +136,9 @@ function FacilityIcon({ kind }: { kind: Facility['visual'] }) {
 }
 
 export function LayananSection() {
+  const { db } = useDemoDb();
+  const facilities = db.facilities;
+
   const sectionRef = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -154,6 +155,7 @@ export function LayananSection() {
   });
 
   const [activeIndex, setActiveIndex] = useState(0);
+  const safeActiveIndex = Math.min(activeIndex, Math.max(0, facilities.length - 1));
 
   const getDistance = useCallback(() => {
     const pin = pinRef.current;
@@ -162,17 +164,20 @@ export function LayananSection() {
     return Math.max(0, track.scrollWidth - pin.clientWidth);
   }, []);
 
-  const scrollToCard = useCallback((index: number) => {
-    const st = stRef.current;
-    if (!st) return;
-    const clamped = Math.max(0, Math.min(facilities.length - 1, index));
-    const maxIdx = Math.max(1, facilities.length - 1);
-    const cardRatio = clamped / maxIdx;
-    const targetProgress =
-      clamped === 0 ? 0.01 : clamped === facilities.length - 1 ? 0.99 : DWELL + cardRatio * GLIDE_SPAN;
-    const targetY = st.start + targetProgress * (st.end - st.start);
-    scrollToTarget(targetY, 0.95);
-  }, []);
+  const scrollToCard = useCallback(
+    (index: number) => {
+      const st = stRef.current;
+      if (!st || facilities.length <= 1) return;
+      const clamped = Math.max(0, Math.min(facilities.length - 1, index));
+      const maxIdx = Math.max(1, facilities.length - 1);
+      const cardRatio = clamped / maxIdx;
+      const targetProgress =
+        clamped === 0 ? 0.01 : clamped === facilities.length - 1 ? 0.99 : DWELL + cardRatio * GLIDE_SPAN;
+      const targetY = st.start + targetProgress * (st.end - st.start);
+      scrollToTarget(targetY, 0.95);
+    },
+    [facilities.length],
+  );
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -181,6 +186,7 @@ export function LayananSection() {
     if (!section || !pin || !track) return;
 
     const reduce = prefersReducedMotion();
+    const count = Math.max(1, facilities.length);
 
     const ctx = gsap.context(() => {
       const diagrams = track.querySelectorAll<HTMLElement>('[data-card-diagram]');
@@ -189,7 +195,7 @@ export function LayananSection() {
         scrollTrigger: {
           trigger: pin,
           start: 'top top',
-          end: () => `+=${Math.max(getDistance() * 1.25, window.innerHeight * 1.65)}`,
+          end: () => `+=${Math.max(getDistance() * 1.25, window.innerHeight * (count === 1 ? 0.8 : 1.65))}`,
           pin: true,
           scrub: reduce ? 0.35 : 0.85,
           invalidateOnRefresh: true,
@@ -203,10 +209,7 @@ export function LayananSection() {
             if (progressBarRef.current) {
               progressBarRef.current.style.transform = `scaleX(${Math.max(0.04, glide).toFixed(4)})`;
             }
-            const idx = Math.min(
-              facilities.length - 1,
-              Math.max(0, Math.round(glide * (facilities.length - 1))),
-            );
+            const idx = count <= 1 ? 0 : Math.min(count - 1, Math.max(0, Math.round(glide * (count - 1))));
             if (idx !== activeIdxRef.current) {
               activeIdxRef.current = idx;
               setActiveIndex(idx);
@@ -217,7 +220,6 @@ export function LayananSection() {
 
       stRef.current = tl.scrollTrigger ?? null;
 
-      // Hold slightly on entry, glide smoothly across all cards, hold slightly on exit
       tl.set({}, {}, 0);
       tl.fromTo(
         track,
@@ -227,7 +229,7 @@ export function LayananSection() {
       );
       tl.set({}, {}, 1);
 
-      if (diagrams.length > 0 && !reduce) {
+      if (diagrams.length > 0 && !reduce && count > 1) {
         tl.fromTo(
           diagrams,
           { xPercent: 4.5 },
@@ -246,7 +248,6 @@ export function LayananSection() {
       }
     }, section);
 
-    // Keep horizontal distance accurate if card fonts/layout resize
     let lastWidth = track.scrollWidth;
     const ro = new ResizeObserver(() => {
       if (Math.abs(track.scrollWidth - lastWidth) > 2) {
@@ -256,7 +257,6 @@ export function LayananSection() {
     });
     ro.observe(track);
 
-    // Support two-finger horizontal swipe / Shift+Wheel directly on pinned section
     const onWheel = (e: WheelEvent) => {
       const st = stRef.current;
       if (!st || !st.isActive) return;
@@ -278,7 +278,7 @@ export function LayananSection() {
       stRef.current = null;
       ctx.revert();
     };
-  }, [getDistance]);
+  }, [getDistance, facilities.length]);
 
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== 'mouse' || e.button !== 0) return;
@@ -324,13 +324,15 @@ export function LayananSection() {
     dragState.current = { active: false, dragging: false, lastX: 0, pointerId: -1 };
   };
 
+  const totalFormatted = String(facilities.length).padStart(2, '0');
+  const currentFormatted = String(safeActiveIndex + 1).padStart(2, '0');
+
   return (
     <section ref={sectionRef} id="layanan" className="relative z-20">
       <div
         ref={pinRef}
         className="relative flex h-[100svh] min-h-[580px] w-full flex-col justify-between overflow-hidden pt-[4.5rem] pb-4 md:pt-20 md:pb-6"
       >
-        {/* Kinetic parallax background display type */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-1/2 -z-10 -translate-y-1/2 select-none overflow-hidden"
@@ -357,56 +359,59 @@ export function LayananSection() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-            <span className="eyebrow hidden lg:inline">Gulir / geser ke kanan</span>
+            {facilities.length > 1 && <span className="eyebrow hidden lg:inline">Gulir / geser ke kanan</span>}
 
-            {/* Clickable 01..04 quick-jump pills */}
-            <div className="glass-pill hidden items-center gap-1 rounded-full p-1 sm:flex" role="tablist" aria-label="Pilih layanan">
-              {facilities.map((item, idx) => {
-                const isActive = idx === activeIndex;
-                return (
-                  <button
-                    key={item.index}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    aria-label={`Layanan ${item.index}: ${item.title}`}
-                    onClick={() => scrollToCard(idx)}
-                    className={`rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold tracking-[0.12em] transition-all duration-300 ${
-                      isActive
-                        ? 'bg-ink text-paper shadow-sm'
-                        : 'text-ink-muted hover:text-ink'
-                    }`}
-                  >
-                    {item.index}
-                  </button>
-                );
-              })}
-            </div>
+            {facilities.length > 1 && (
+              <div className="glass-pill hidden max-w-[18rem] items-center gap-1 overflow-x-auto rounded-full p-1 [scrollbar-width:none] sm:flex" role="tablist" aria-label="Pilih layanan">
+                {facilities.map((item, idx) => {
+                  const isActive = idx === safeActiveIndex;
+                  const numLabel = item.index || String(idx + 1).padStart(2, '0');
+                  return (
+                    <button
+                      key={item.id || numLabel}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-label={`Layanan ${numLabel}: ${item.title}`}
+                      onClick={() => scrollToCard(idx)}
+                      className={`rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold tracking-[0.12em] transition-all duration-300 ${
+                        isActive
+                          ? 'bg-ink text-paper shadow-sm'
+                          : 'text-ink-muted hover:text-ink'
+                      }`}
+                    >
+                      {numLabel}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
-            {/* Prev / Next buttons */}
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => scrollToCard(activeIndex - 1)}
-                disabled={activeIndex === 0}
-                aria-label="Kartu layanan sebelumnya"
-                className="glass-pill btn-press grid h-9 w-9 place-items-center rounded-full text-ink transition-opacity disabled:pointer-events-none disabled:opacity-35"
-              >
-                <ArrowLeftIcon size={15} weight="bold" />
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollToCard(activeIndex + 1)}
-                disabled={activeIndex === facilities.length - 1}
-                aria-label="Kartu layanan berikutnya"
-                className="glass-pill btn-press grid h-9 w-9 place-items-center rounded-full text-ink transition-opacity disabled:pointer-events-none disabled:opacity-35"
-              >
-                <ArrowRightIcon size={15} weight="bold" />
-              </button>
-            </div>
+            {facilities.length > 1 && (
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => scrollToCard(safeActiveIndex - 1)}
+                  disabled={safeActiveIndex === 0}
+                  aria-label="Kartu layanan sebelumnya"
+                  className="glass-pill btn-press grid h-9 w-9 place-items-center rounded-full text-ink transition-opacity disabled:pointer-events-none disabled:opacity-35"
+                >
+                  <ArrowLeftIcon size={15} weight="bold" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollToCard(safeActiveIndex + 1)}
+                  disabled={safeActiveIndex === facilities.length - 1}
+                  aria-label="Kartu layanan berikutnya"
+                  className="glass-pill btn-press grid h-9 w-9 place-items-center rounded-full text-ink transition-opacity disabled:pointer-events-none disabled:opacity-35"
+                >
+                  <ArrowRightIcon size={15} weight="bold" />
+                </button>
+              </div>
+            )}
 
             <span className="glass-pill rounded-full px-3.5 py-1.5 font-mono text-[11.5px] font-semibold tracking-[0.14em] text-ink">
-              0{activeIndex + 1} / 0{facilities.length}
+              {currentFormatted} / {totalFormatted}
             </span>
           </div>
         </div>
@@ -424,10 +429,19 @@ export function LayananSection() {
             className="flex w-max items-stretch gap-5 px-5 will-change-transform md:gap-7 md:px-10 lg:px-[max(2.5rem,calc((100vw-1400px)/2+2.5rem))]"
           >
             {facilities.map((lab, idx) => {
-              const isActive = idx === activeIndex;
+              const isActive = idx === safeActiveIndex;
+              const displayIndex = lab.index || String(idx + 1).padStart(2, '0');
+              const showAction = lab.actionMode !== 'none' && Boolean(lab.actionLabel?.trim());
+              const targetHref =
+                lab.actionMode === 'external'
+                  ? lab.actionHref || 'https://'
+                  : lab.actionHref || '#daftar';
+              const openNewTab = lab.actionMode === 'external' ? lab.actionNewTab : false;
+              const isDarkVisualBg = lab.visualMode === 'preset' && lab.visual === 'network';
+
               return (
                 <article
-                  key={lab.index}
+                  key={lab.id || displayIndex}
                   data-active={isActive}
                   onClick={() => {
                     if (wasDraggingRef.current) return;
@@ -437,35 +451,45 @@ export function LayananSection() {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-2.5">
+                      <div className="flex min-w-0 items-center gap-2.5">
                         <span className="font-mono text-[22px] leading-none font-semibold tracking-tight text-ink md:text-[26px]">
-                          {lab.index}
+                          {displayIndex}
                         </span>
-                        <span className="font-mono text-[10px] tracking-[0.16em] text-ink-muted uppercase">
-                          &middot; {lab.short}
-                        </span>
+                        {lab.short && (
+                          <span className="truncate font-mono text-[10px] tracking-[0.16em] text-ink-muted uppercase">
+                            &middot; {lab.short}
+                          </span>
+                        )}
                       </div>
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.12em] text-ink uppercase">
-                        <span
-                          className={`h-1.5 w-1.5 rounded-full ${lab.status === 'Aktif' ? 'bg-[#5FAF8C]' : 'bg-accent-deep'}`}
-                        />
-                        {lab.status}
-                      </span>
+                      {lab.status && (
+                        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.12em] text-ink uppercase">
+                          <span
+                            className={`h-1.5 w-1.5 rounded-full ${lab.status === 'Aktif' ? 'bg-[#5FAF8C]' : 'bg-accent-deep'}`}
+                          />
+                          {lab.status}
+                        </span>
+                      )}
                     </div>
 
-                    {/* Technical SVG visual with subtle horizontal counter-parallax */}
+                    {/* Technical SVG / Custom SVG / Image visual */}
                     <div
                       className={`mt-3.5 h-[clamp(124px,21svh,196px)] w-full overflow-hidden rounded-2xl border border-line ${
-                        lab.visual === 'network' ? 'bg-[#111214]' : 'bg-canvas'
+                        isDarkVisualBg ? 'bg-[#111214]' : 'bg-canvas'
                       }`}
                     >
                       <div data-card-diagram className="h-full w-full scale-[1.06] will-change-transform">
-                        <FacilityDiagram kind={lab.visual} />
+                        <CustomVisual
+                          mode={lab.visualMode}
+                          customSvg={lab.customSvg}
+                          imageUrl={lab.imageUrl}
+                          alt={lab.title}
+                          fallback={<FacilityDiagram kind={lab.visual} />}
+                        />
                       </div>
                     </div>
 
                     <div className="mt-4 flex items-start justify-between gap-3">
-                      <h3 className="text-[clamp(1.15rem,1.7vw,1.4rem)] leading-[1.2] font-semibold tracking-tight text-ink">
+                      <h3 className="line-clamp-2 text-[clamp(1.15rem,1.7vw,1.4rem)] leading-[1.2] font-semibold tracking-tight text-ink">
                         {lab.title}
                       </h3>
                       <span
@@ -477,31 +501,40 @@ export function LayananSection() {
                       </span>
                     </div>
 
-                    <p className="mt-2 text-[13.5px] leading-relaxed text-ink-muted">{lab.description}</p>
+                    <p className="mt-2 line-clamp-3 text-[13.5px] leading-relaxed text-ink-muted">
+                      {lab.description}
+                    </p>
                   </div>
 
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3.5">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {lab.highlights.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full bg-canvas px-2.5 py-1 text-[11.5px] font-medium text-ink"
+                  {(lab.highlights.length > 0 || showAction) && (
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {lab.highlights.map((tag, tagIdx) => (
+                          <span
+                            key={`${tagIdx}-${tag}`}
+                            className="max-w-[11rem] truncate rounded-full bg-canvas px-2.5 py-1 text-[11.5px] font-medium text-ink"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+
+                      {showAction && (
+                        <a
+                          href={targetHref}
+                          target={openNewTab ? '_blank' : undefined}
+                          rel={openNewTab ? 'noopener noreferrer' : undefined}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            openSmartHref(targetHref, { newTab: openNewTab, event: e });
+                          }}
+                          className="ml-auto inline-flex items-center gap-1 text-[12.5px] font-semibold whitespace-nowrap text-ink transition-colors hover:text-accent-deep"
                         >
-                          {tag}
-                        </span>
-                      ))}
+                          {lab.actionLabel} <ArrowUpRightIcon size={13} weight="bold" />
+                        </a>
+                      )}
                     </div>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        scrollToTarget('#daftar');
-                      }}
-                      className="ml-auto inline-flex items-center gap-1 text-[12.5px] font-semibold text-ink transition-colors hover:text-accent-deep"
-                    >
-                      Daftar <ArrowUpRightIcon size={13} weight="bold" />
-                    </button>
-                  </div>
+                  )}
                 </article>
               );
             })}
@@ -520,7 +553,7 @@ export function LayananSection() {
               />
             </div>
             <span className="font-mono text-[10px] tracking-[0.16em] text-ink-muted uppercase">
-              0{facilities.length} Bidang
+              {totalFormatted} Bidang
             </span>
           </div>
         </div>

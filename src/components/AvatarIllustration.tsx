@@ -1,8 +1,8 @@
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import type { TeamMember } from '../data/labData';
 
 interface AvatarIllustrationProps {
-  member: Pick<TeamMember, 'name' | 'palette' | 'avatar'>;
+  member: Pick<TeamMember, 'name' | 'palette' | 'avatar'> & { imageUrl?: string };
   className?: string;
 }
 
@@ -18,6 +18,21 @@ function shade(hex: string, amount: number) {
 /** Clean editorial vector avatars on a solid pastel field (no external photos to break). */
 export function AvatarIllustration({ member, className = '' }: AvatarIllustrationProps) {
   const uid = useId().replace(/:/g, '');
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const customImage = member.imageUrl?.trim();
+
+  if (customImage && failedSrc !== customImage) {
+    return (
+      <img
+        src={customImage}
+        alt={`Potret ${member.name}`}
+        loading="lazy"
+        onError={() => setFailedSrc(customImage)}
+        className={`${className} object-cover`}
+      />
+    );
+  }
+
   const { bg, skin, hair, top, accent } = member.palette;
   const kind = member.avatar;
   const skinDark = shade(skin, -0.16);

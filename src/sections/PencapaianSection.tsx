@@ -1,21 +1,23 @@
 import { useEffect, useRef } from 'react';
-import { metrics, type Metric } from '../data/labData';
+import type { DemoMetric } from '../data/demo.js';
 import { KineticHeadline } from '../components/KineticHeadline';
+import { CustomVisual } from '../components/CustomVisual';
 import { gsap, prefersReducedMotion } from '../animations/smoothScroll';
+import { useDemoDb } from '../hooks/useDemoDb';
 
 function formatMetric(value: number, decimals: number, suffix: string) {
+  const safeVal = Number.isFinite(value) ? value : 0;
   const formatted =
     decimals > 0
-      ? value.toFixed(decimals)
-      : Math.round(value).toLocaleString('id-ID');
+      ? safeVal.toFixed(decimals)
+      : Math.round(safeVal).toLocaleString('id-ID');
   return `${formatted}${suffix}`;
 }
 
-function MetricVisual({ kind }: { kind: Metric['visual'] }) {
+function MetricVisual({ kind }: { kind: DemoMetric['visual'] }) {
   if (kind === 'computers') {
     return (
       <svg viewBox="0 0 260 92" className="h-full w-full" fill="none" aria-hidden="true">
-        {/* 2x4 Managed Workstation Cluster */}
         {[0, 1].map((row) =>
           [0, 1, 2, 3].map((col) => {
             const x = 14 + col * 59;
@@ -56,13 +58,11 @@ function MetricVisual({ kind }: { kind: Metric['visual'] }) {
   if (kind === 'rooms') {
     return (
       <svg viewBox="0 0 260 92" className="h-full w-full" fill="none" aria-hidden="true">
-        {/* Architectural schematic of 6 connected lab rooms */}
         <path d="M28 46 H232" stroke="var(--color-accent-deep)" strokeOpacity="0.4" strokeWidth="1.5" strokeDasharray="4 4" />
         {[0, 1, 2].map((col) => {
           const x = 18 + col * 78;
           return (
             <g key={col}>
-              {/* Top room */}
               <rect
                 x={x}
                 y="8"
@@ -78,7 +78,6 @@ function MetricVisual({ kind }: { kind: Metric['visual'] }) {
               <rect x={x + 22} y="19" width="32" height="5" rx="2.5" fill="var(--color-ink)" fillOpacity="0.22" />
               <line x1={x + 34} y1="36" x2={x + 34} y2="56" stroke="var(--color-accent)" strokeOpacity="0.45" strokeWidth="1.3" />
 
-              {/* Bottom room */}
               <rect
                 x={x}
                 y="56"
@@ -109,10 +108,7 @@ function MetricVisual({ kind }: { kind: Metric['visual'] }) {
             <stop offset="100%" stopColor="var(--color-accent)" stopOpacity="0" />
           </linearGradient>
         </defs>
-        {/* Subtle horizontal guide lines */}
         <path d="M14 22 H246 M14 48 H246 M14 74 H246" stroke="var(--color-ink)" strokeOpacity="0.07" strokeWidth="1" />
-
-        {/* Area & growth curve */}
         <path
           d="M18 72 C58 68 78 54 114 49 C150 44 176 26 236 16 L236 78 L18 78 Z"
           fill="url(#metric-growth-fill)"
@@ -123,8 +119,6 @@ function MetricVisual({ kind }: { kind: Metric['visual'] }) {
           strokeWidth="2.2"
           strokeLinecap="round"
         />
-
-        {/* Milestone nodes */}
         {[
           [18, 72],
           [76, 58],
@@ -149,7 +143,6 @@ function MetricVisual({ kind }: { kind: Metric['visual'] }) {
 
   return (
     <svg viewBox="0 0 260 92" className="h-full w-full" fill="none" aria-hidden="true">
-      {/* Left radial readiness ring */}
       <g transform="translate(48, 46)">
         <circle r="31" stroke="var(--color-ink)" strokeOpacity="0.1" strokeWidth="5" />
         <circle
@@ -163,7 +156,6 @@ function MetricVisual({ kind }: { kind: Metric['visual'] }) {
         <circle r="5" fill="#5FAF8C" />
       </g>
 
-      {/* Right signal stability waveform */}
       <rect
         x="98"
         y="16"
@@ -187,14 +179,18 @@ function MetricVisual({ kind }: { kind: Metric['visual'] }) {
 }
 
 export function PencapaianSection() {
+  const { db } = useDemoDb();
+  const { description, metrics } = db.achievements;
+
   const sectionRef = useRef<HTMLElement>(null);
   const valueRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const hasAnimatedRef = useRef(false);
 
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
 
-    if (prefersReducedMotion()) {
+    if (prefersReducedMotion() || hasAnimatedRef.current) {
       metrics.forEach((m, i) => {
         const node = valueRefs.current[i];
         if (node) node.textContent = formatMetric(m.value, m.decimals, m.suffix);
@@ -209,7 +205,14 @@ export function PencapaianSection() {
         duration: 0.9,
         ease: 'power3.out',
         stagger: 0.1,
-        scrollTrigger: { trigger: '[data-metric-grid]', start: 'top 82%', once: true },
+        scrollTrigger: {
+          trigger: '[data-metric-grid]',
+          start: 'top 82%',
+          once: true,
+          onEnter: () => {
+            hasAnimatedRef.current = true;
+          },
+        },
       });
 
       metrics.forEach((m, i) => {
@@ -231,7 +234,16 @@ export function PencapaianSection() {
     }, section);
 
     return () => ctx.revert();
-  }, []);
+  }, [metrics]);
+
+  const gridColsClass =
+    metrics.length === 1
+      ? 'max-w-[420px]'
+      : metrics.length === 2
+        ? 'sm:grid-cols-2 max-w-[860px]'
+        : metrics.length === 3
+          ? 'sm:grid-cols-2 lg:grid-cols-3'
+          : 'sm:grid-cols-2 lg:grid-cols-4';
 
   return (
     <section ref={sectionRef} id="pencapaian" className="relative z-20 px-5 py-24 md:px-10 md:py-36">
@@ -254,26 +266,31 @@ export function PencapaianSection() {
             />
           </div>
           <p className="text-[14.5px] leading-relaxed text-ink-muted md:col-span-4 md:pb-2 md:text-right">
-            Komitmen berkelanjutan UPT Laboratorium Institut Widya Pratama dalam mendukung kesiapan perangkat, jaringan, dan layanan
-            sivitas akademika.
+            {description}
           </p>
         </div>
 
-        <div data-metric-grid className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mt-20 lg:grid-cols-4 lg:gap-5">
+        <div data-metric-grid className={`mt-14 grid grid-cols-1 gap-4 md:mt-20 lg:gap-5 ${gridColsClass}`}>
           {metrics.map((m, i) => (
             <article
-              key={m.label}
+              key={m.id || `${i}-${m.label}`}
               data-metric-card
               className="card-light group flex flex-col justify-between rounded-[26px] bg-surface/90 p-6 backdrop-blur-md transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1.5 hover:border-accent/50 hover:shadow-lift md:p-7"
             >
-              <div className="flex items-center justify-between font-mono text-[10.5px] tracking-[0.16em] text-ink-muted uppercase">
-                <span>0{i + 1}</span>
-                <span>{m.note}</span>
+              <div className="flex items-center justify-between gap-2 font-mono text-[10.5px] tracking-[0.16em] text-ink-muted uppercase">
+                <span className="shrink-0">{String(i + 1).padStart(2, '0')}</span>
+                <span className="truncate text-right">{m.note}</span>
               </div>
 
-              {/* Technical SVG graphic */}
+              {/* Technical SVG / Custom SVG / Image graphic */}
               <div className="my-5 h-[88px] w-full overflow-hidden rounded-2xl border border-line bg-surface/70 p-1.5 transition-transform duration-500 ease-out group-hover:scale-[1.02]">
-                <MetricVisual kind={m.visual} />
+                <CustomVisual
+                  mode={m.visualMode}
+                  customSvg={m.customSvg}
+                  imageUrl={m.imageUrl}
+                  alt={m.label}
+                  fallback={<MetricVisual kind={m.visual} />}
+                />
               </div>
 
               <div>
@@ -285,7 +302,7 @@ export function PencapaianSection() {
                 >
                   {formatMetric(m.value, m.decimals, m.suffix)}
                 </span>
-                <p className="mt-2.5 text-[15px] font-semibold tracking-tight text-ink">{m.label}</p>
+                <p className="mt-2.5 text-[15px] font-semibold tracking-tight break-words text-ink">{m.label}</p>
               </div>
             </article>
           ))}

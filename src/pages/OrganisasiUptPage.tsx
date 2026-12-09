@@ -1,8 +1,9 @@
 import { useMemo, useState, type MouseEvent } from 'react';
 import { ArrowLeftIcon, MoonIcon, SunIcon, UsersThreeIcon } from '@phosphor-icons/react';
-import { organizationMembers, type OrgCategory, type OrgMember } from '../data/labData';
+import type { DemoOrgMember, OrgCategory } from '../data/demo.js';
 import { AvatarIllustration } from '../components/AvatarIllustration';
 import { useTheme } from '../hooks/useTheme';
+import { useDemoDb } from '../hooks/useDemoDb';
 import { navigateTo } from '../router';
 
 const FILTER_TABS: ('Semua' | Exclude<OrgCategory, 'Kepala UPT'>)[] = [
@@ -13,7 +14,7 @@ const FILTER_TABS: ('Semua' | Exclude<OrgCategory, 'Kepala UPT'>)[] = [
   'Anggota',
 ];
 
-function MemberCard({ member, featured = false }: { member: OrgMember; featured?: boolean }) {
+function MemberCard({ member, featured = false }: { member: DemoOrgMember; featured?: boolean }) {
   return (
     <article
       className={`card-light flex items-center gap-4 rounded-[22px] p-4 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-lift ${
@@ -54,16 +55,18 @@ function MemberCard({ member, featured = false }: { member: OrgMember; featured?
 
 export function OrganisasiUptPage() {
   const { isDark, toggleTheme } = useTheme();
+  const { db } = useDemoDb();
+  const organizationMembers = db.organizationMembers;
   const [activeFilter, setActiveFilter] = useState<(typeof FILTER_TABS)[number]>('Semua');
 
   const headMember = useMemo(
     () => organizationMembers.find((m) => m.category === 'Kepala UPT') ?? organizationMembers[0],
-    [],
+    [organizationMembers],
   );
 
   const nonHeadMembers = useMemo(
     () => organizationMembers.filter((m) => m.category !== 'Kepala UPT'),
-    [],
+    [organizationMembers],
   );
 
   const filteredMembers = useMemo(() => {
