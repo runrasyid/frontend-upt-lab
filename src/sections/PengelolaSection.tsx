@@ -54,7 +54,8 @@ export function PengelolaSection() {
       mm.add('(max-width: 767px)', () => {
         const pin = mobilePinRef.current;
         const track = mobileTrackRef.current;
-        if (!pin || !track || prefersReducedMotion()) return;
+        if (!pin || !track) return;
+        const reduce = prefersReducedMotion();
 
         gsap.to(track, {
           xPercent: -((team.length - 1) / team.length) * 100,
@@ -64,7 +65,7 @@ export function PengelolaSection() {
             start: 'top top',
             end: () => `+=${window.innerHeight * (team.length - 0.6)}`,
             pin: true,
-            scrub: 1,
+            scrub: reduce ? 0.3 : 1,
             snap: {
               snapTo: 1 / (team.length - 1),
               duration: { min: 0.25, max: 0.55 },

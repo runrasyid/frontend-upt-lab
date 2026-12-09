@@ -27,7 +27,7 @@ export function PembinaanSection() {
 
     applyStep(0);
 
-    if (prefersReducedMotion()) return;
+    const reduce = prefersReducedMotion();
 
     const ctx = gsap.context(() => {
       let lastIndex = 0;
@@ -40,7 +40,7 @@ export function PembinaanSection() {
             start: 'top top',
             end: () => `+=${window.innerHeight * PROCESS_PIN_VH}`,
             pin: true,
-            scrub: 1,
+            scrub: reduce ? 0.3 : 1,
             anticipatePin: 1,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
