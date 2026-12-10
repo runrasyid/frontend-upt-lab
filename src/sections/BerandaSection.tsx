@@ -1,11 +1,13 @@
 import { useEffect, useRef } from 'react';
-import { ArrowDownIcon, ArrowRightIcon } from '@phosphor-icons/react';
+import { ArrowDownIcon, ArrowRightIcon, ArrowUpRightIcon } from '@phosphor-icons/react';
 import { KineticHeadline } from '../components/KineticHeadline';
-import { divisions } from '../data/labData';
 import { gsap, prefersReducedMotion, scrollToTarget } from '../animations/smoothScroll';
+import { useDemoDb } from '../hooks/useDemoDb';
+import { isExternalHref, openSmartHref } from '../router';
 
-function DivisionMarquee() {
+function DivisionMarquee({ itemsList }: { itemsList: string[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
+  const safeList = itemsList.length > 0 ? itemsList : ['UPT Laboratorium', 'Institut Widya Pratama'];
 
   useEffect(() => {
     const track = trackRef.current;
@@ -21,16 +23,16 @@ function DivisionMarquee() {
       host?.removeEventListener('pointerleave', fast);
       tween.kill();
     };
-  }, []);
+  }, [safeList.length]);
 
-  const items = [...divisions, ...divisions];
+  const items = [...safeList, ...safeList];
   return (
     <div className="glass-pill relative overflow-hidden rounded-full py-3.5 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
       <div ref={trackRef} className="marquee-track">
         {items.map((d, i) => (
           <span key={i} className="flex shrink-0 items-center gap-6 pr-6 text-[13px] font-semibold tracking-tight text-ink/80 md:text-[15px]">
             <span className="font-mono text-[10px] tracking-[0.16em] text-ink-muted">
-              {String((i % divisions.length) + 1).padStart(2, '0')}
+              {String((i % safeList.length) + 1).padStart(2, '0')}
             </span>
             {d}
             <span className="h-1 w-1 rounded-full bg-accent" aria-hidden />
@@ -43,6 +45,8 @@ function DivisionMarquee() {
 
 export function BerandaSection() {
   const ref = useRef<HTMLElement>(null);
+  const { db } = useDemoDb();
+  const { about } = db;
 
   useEffect(() => {
     const el = ref.current;
@@ -64,7 +68,6 @@ export function BerandaSection() {
         stagger: 0.12,
         delay: 0.9,
       });
-      // Copy drifts up a touch as the hero scrolls away
       gsap.to('[data-hero-copy]', {
         yPercent: -8,
         opacity: 0.35,
@@ -75,6 +78,8 @@ export function BerandaSection() {
     return () => ctx.revert();
   }, []);
 
+  const primaryExt = about.heroPrimaryCta.newTab || isExternalHref(about.heroPrimaryCta.href);
+
   return (
     <section ref={ref} id="beranda" className="relative z-20 flex min-h-[100svh] flex-col overflow-hidden pt-20 md:pt-28">
       <div className="noise-grid pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_70%_45%,#000_10%,transparent_65%)]" />
@@ -83,7 +88,7 @@ export function BerandaSection() {
         <div data-hero-copy className="flex flex-col justify-start pt-6 md:justify-center md:pt-0 md:pb-16">
           <p data-hero-fade className="eyebrow flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-            UPT Laboratorium &middot; Institut Widya Pratama
+            {about.heroEyebrow}
           </p>
 
           <KineticHeadline
@@ -101,28 +106,46 @@ export function BerandaSection() {
           />
 
           <p data-hero-fade className="mt-5 max-w-[32rem] text-[15px] leading-relaxed text-ink-muted md:mt-7 md:text-[17px]">
-            UPT Laboratorium Komputer dan Bahasa Institut Widya Pratama. Berfokus utama pada pemeliharaan infrastruktur laboratorium
-            komputer, dukungan teknis sivitas akademika, serta pengembangan kompetensi praktikum.
+            {about.heroDescription}
           </p>
 
           <div data-hero-fade className="mt-6 flex flex-wrap items-center gap-3 md:mt-9">
-            <button
-              type="button"
-              onClick={() => scrollToTarget('#daftar')}
-              className="btn-press group inline-flex items-center gap-3 rounded-full bg-ink py-2 pr-2 pl-5 text-[14px] font-semibold text-paper shadow-[0_14px_30px_-14px_rgba(17,18,20,0.7)] md:text-[15px]"
-            >
-              Daftar UPT 2026
-              <span className="grid h-8 w-8 place-items-center rounded-full bg-paper/15 transition-transform duration-300 group-hover:translate-x-0.5">
-                <ArrowRightIcon size={15} weight="bold" />
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToTarget('#tentang')}
-              className="btn-press glass-pill inline-flex items-center gap-2 rounded-full px-5 py-3 text-[14px] font-semibold text-ink md:text-[15px]"
-            >
-              Tentang Kami
-            </button>
+            {about.heroPrimaryCta.enabled && about.heroPrimaryCta.label.trim() && (
+              <a
+                href={about.heroPrimaryCta.href || '#daftar'}
+                target={about.heroPrimaryCta.newTab ? '_blank' : undefined}
+                rel={about.heroPrimaryCta.newTab ? 'noopener noreferrer' : undefined}
+                onClick={(e) =>
+                  openSmartHref(about.heroPrimaryCta.href || '#daftar', {
+                    newTab: about.heroPrimaryCta.newTab,
+                    event: e,
+                  })
+                }
+                className="btn-press group inline-flex items-center gap-3 rounded-full bg-ink py-2 pr-2 pl-5 text-[14px] font-semibold text-paper shadow-[0_14px_30px_-14px_rgba(17,18,20,0.7)] md:text-[15px]"
+              >
+                {about.heroPrimaryCta.label}
+                <span className="grid h-8 w-8 place-items-center rounded-full bg-paper/15 transition-transform duration-300 group-hover:translate-x-0.5">
+                  {primaryExt ? <ArrowUpRightIcon size={15} weight="bold" /> : <ArrowRightIcon size={15} weight="bold" />}
+                </span>
+              </a>
+            )}
+
+            {about.heroSecondaryCta.enabled && about.heroSecondaryCta.label.trim() && (
+              <a
+                href={about.heroSecondaryCta.href || '#tentang'}
+                target={about.heroSecondaryCta.newTab ? '_blank' : undefined}
+                rel={about.heroSecondaryCta.newTab ? 'noopener noreferrer' : undefined}
+                onClick={(e) =>
+                  openSmartHref(about.heroSecondaryCta.href || '#tentang', {
+                    newTab: about.heroSecondaryCta.newTab,
+                    event: e,
+                  })
+                }
+                className="btn-press glass-pill inline-flex items-center gap-2 rounded-full px-5 py-3 text-[14px] font-semibold text-ink md:text-[15px]"
+              >
+                {about.heroSecondaryCta.label}
+              </a>
+            )}
           </div>
         </div>
 
@@ -160,7 +183,7 @@ export function BerandaSection() {
             Gulir untuk menjelajah <ArrowDownIcon size={12} weight="bold" />
           </button>
         </div>
-        <DivisionMarquee />
+        <DivisionMarquee itemsList={about.divisions} />
       </div>
     </section>
   );

@@ -31,7 +31,7 @@ export function ScrubRevealText({ text, className = '', highlight = [], start = 
       );
     }, el);
     return () => ctx.revert();
-  }, [start, end]);
+  }, [text, start, end]);
 
   return (
     <p ref={ref} className={className}>

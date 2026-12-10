@@ -33,16 +33,24 @@ export function initSmoothScroll(): () => void {
   };
 }
 
-export function scrollToTarget(target: string | number) {
+export function scrollToTarget(target: string | number, duration = 1.2) {
   if (lenis) {
-    lenis.scrollTo(target, { duration: 1.6, easing: (t) => 1 - Math.pow(1 - t, 4) });
+    lenis.scrollTo(target, { duration, easing: (t) => 1 - Math.pow(1 - t, 4) });
     return;
   }
   if (typeof target === 'number') {
-    window.scrollTo({ top: target, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    window.scrollTo({ top: target, behavior: 'smooth' });
     return;
   }
-  document.querySelector(target)?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  document.querySelector(target)?.scrollIntoView({ behavior: 'smooth' });
+}
+
+export function scrollByDelta(deltaY: number) {
+  if (lenis) {
+    lenis.scrollTo(window.scrollY + deltaY, { immediate: true });
+    return;
+  }
+  window.scrollBy({ top: deltaY, behavior: 'auto' });
 }
 
 export function stopScroll() {

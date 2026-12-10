@@ -1,8 +1,8 @@
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import type { TeamMember } from '../data/labData';
 
 interface AvatarIllustrationProps {
-  member: TeamMember;
+  member: Pick<TeamMember, 'name' | 'palette' | 'avatar'> & { imageUrl?: string };
   className?: string;
 }
 
@@ -18,6 +18,21 @@ function shade(hex: string, amount: number) {
 /** Clean editorial vector avatars on a solid pastel field (no external photos to break). */
 export function AvatarIllustration({ member, className = '' }: AvatarIllustrationProps) {
   const uid = useId().replace(/:/g, '');
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const customImage = member.imageUrl?.trim();
+
+  if (customImage && failedSrc !== customImage) {
+    return (
+      <img
+        src={customImage}
+        alt={`Potret ${member.name}`}
+        loading="lazy"
+        onError={() => setFailedSrc(customImage)}
+        className={`${className} object-cover`}
+      />
+    );
+  }
+
   const { bg, skin, hair, top, accent } = member.palette;
   const kind = member.avatar;
   const skinDark = shade(skin, -0.16);
@@ -100,6 +115,12 @@ export function AvatarIllustration({ member, className = '' }: AvatarIllustratio
           <rect x="97.5" y="166" width="5" height="9" rx="1.5" fill="#C9CCD3" />
         </>
       )}
+      {kind === 'dimas' && (
+        <>
+          <path d="M84 145 Q100 158 116 145 L120 154 Q100 168 80 154 Z" fill="#F4F6F8" />
+          <path d="M72 152 L86 200 M128 152 L114 200" stroke={shade(top, 0.22)} strokeWidth="2" fill="none" />
+        </>
+      )}
 
       {/* Ears */}
       {kind !== 'nadia' && (
@@ -150,6 +171,12 @@ export function AvatarIllustration({ member, className = '' }: AvatarIllustratio
           d="M100 52 C82 52 70 66 70 90 C70 110 80 128 100 130 C120 128 130 110 130 90 C130 66 118 52 100 52 Z M100 44 C126 44 140 62 140 90 C140 118 126 138 100 140 C74 138 60 118 60 90 C60 62 74 44 100 44 Z"
           fill={shade(hair, 0.12)}
           fillRule="evenodd"
+        />
+      )}
+      {kind === 'dimas' && (
+        <path
+          d="M67 91 C63 60 80 45 100 45 C121 45 137 60 133 91 C129 76 121 67 110 66 C101 66 95 72 86 68 C76 66 71 78 67 91 Z"
+          fill={`url(#hair-${uid})`}
         />
       )}
 
