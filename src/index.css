@@ -96,7 +96,7 @@ html.dark {
 
   .display {
     letter-spacing: -0.045em;
-    line-height: 0.95;
+    line-height: 1.06;
     font-weight: 600;
   }
 
@@ -148,8 +148,10 @@ html.dark {
   .line-mask {
     display: block;
     overflow: hidden;
-    padding-bottom: 0.08em;
-    margin-bottom: -0.08em;
+    padding-top: 0.04em;
+    margin-top: -0.04em;
+    padding-bottom: 0.18em;
+    margin-bottom: -0.18em;
   }
   .line-mask > .line-inner {
     display: block;

@@ -11,7 +11,7 @@ interface KineticHeadlineProps {
   id?: string;
 }
 
-/** Masked line reveal: each line slides up from yPercent 105 inside an overflow-hidden mask. */
+/** Masked line reveal: each line slides up from yPercent 125 inside an overflow-hidden mask. */
 export function KineticHeadline({ lines, as: Tag = 'h2', className = '', play = 'scroll', delay = 0, id }: KineticHeadlineProps) {
   const ref = useRef<HTMLHeadingElement>(null);
 
@@ -21,7 +21,7 @@ export function KineticHeadline({ lines, as: Tag = 'h2', className = '', play = 
     const ctx = gsap.context(() => {
       gsap.fromTo(
         el.querySelectorAll('.line-inner'),
-        { yPercent: 105 },
+        { yPercent: 125 },
         {
           yPercent: 0,
           duration: 0.9,

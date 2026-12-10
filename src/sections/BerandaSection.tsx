@@ -100,7 +100,7 @@ export function BerandaSection() {
               'Pelaksana Teknis',
               '& Pengelolaan',
               <>
-                Laboratorium <span className="text-accent">Terpadu.</span>
+               <span className="text-accent">Laboratorium.</span>
               </>,
             ]}
           />
