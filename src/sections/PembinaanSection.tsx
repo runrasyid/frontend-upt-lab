@@ -1,8 +1,11 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { CheckIcon } from '@phosphor-icons/react';
 import { KineticHeadline } from '../components/KineticHeadline';
 import { PROCESS_PIN_VH } from '../animations/useScrollChoreography';
-import { gsap, prefersReducedMotion } from '../animations/smoothScroll';
+import { gsap, ScrollTrigger, prefersReducedMotion, scrollToTarget } from '../animations/smoothScroll';
 import { useDemoDb } from '../hooks/useDemoDb';
+
+const CLOSE_THRESHOLD = 0.87;
 
 export function PembinaanSection() {
   const { db } = useDemoDb();
@@ -12,6 +15,8 @@ export function PembinaanSection() {
   const stepRefs = useRef<(HTMLElement | null)[]>([]);
   const barRef = useRef<HTMLDivElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
+  const stRef = useRef<ScrollTrigger | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -20,7 +25,6 @@ export function PembinaanSection() {
     stepRefs.current = stepRefs.current.slice(0, processSteps.length);
     const totalSteps = processSteps.length;
     const totalLabel = String(totalSteps).padStart(2, '0');
-    const CLOSE_THRESHOLD = 0.87;
 
     const getStepForProgress = (progress: number) => {
       if (progress >= CLOSE_THRESHOLD) return totalSteps;
@@ -28,17 +32,18 @@ export function PembinaanSection() {
       return Math.min(totalSteps - 1, Math.max(0, Math.floor(normalized * totalSteps)));
     };
 
-    const applyStep = (activeIndex: number) => {
+    const applyStep = (nextIdx: number) => {
+      setActiveIndex(nextIdx);
       stepRefs.current.forEach((node, i) => {
         if (!node) return;
-        node.classList.toggle('is-active', i === activeIndex);
-        node.classList.toggle('is-done', i < activeIndex);
+        node.classList.toggle('is-active', i === nextIdx);
+        node.classList.toggle('is-done', i < nextIdx);
       });
       if (labelRef.current) {
-        if (activeIndex >= totalSteps) {
+        if (nextIdx >= totalSteps) {
           labelRef.current.textContent = `SELESAI · ${totalLabel} / ${totalLabel}`;
         } else {
-          const curLabel = String(activeIndex + 1).padStart(2, '0');
+          const curLabel = String(nextIdx + 1).padStart(2, '0');
           labelRef.current.textContent = `TAHAP ${curLabel} / ${totalLabel}`;
         }
       }
@@ -50,7 +55,7 @@ export function PembinaanSection() {
 
     const ctx = gsap.context(() => {
       let lastIndex = 0;
-      gsap.to(
+      const tween = gsap.to(
         {},
         {
           duration: 1,
@@ -81,24 +86,51 @@ export function PembinaanSection() {
           },
         },
       );
+      stRef.current = tween.scrollTrigger ?? null;
     }, section);
 
-    return () => ctx.revert();
+    return () => {
+      stRef.current = null;
+      ctx.revert();
+    };
   }, [processSteps.length]);
 
+  const handleSelectStep = useCallback(
+    (index: number) => {
+      const totalSteps = processSteps.length;
+      if (totalSteps === 0) return;
+
+      const st = stRef.current;
+      if (st) {
+        const targetProgress = ((index + 0.35) / totalSteps) * CLOSE_THRESHOLD;
+        const targetY = st.start + (st.end - st.start) * targetProgress;
+        scrollToTarget(targetY, 0.7);
+      } else {
+        setActiveIndex(index);
+      }
+    },
+    [processSteps.length],
+  );
+
   const totalFormatted = String(processSteps.length).padStart(2, '0');
+  const mobileStepIndex = Math.min(Math.max(0, activeIndex), Math.max(0, processSteps.length - 1));
+  const currentMobileStep = processSteps[mobileStepIndex];
 
   return (
-    <section ref={sectionRef} id="pembinaan" className="relative z-20 flex min-h-[100svh] items-center px-5 py-20 md:px-10 md:py-24">
-      <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-6">
-        {/* Left: Editorial title & progress */}
-        <div className="md:col-span-4">
+    <section
+      ref={sectionRef}
+      id="pembinaan"
+      className="relative z-20 flex h-[100svh] flex-col justify-between px-5 pt-[76px] pb-5 md:h-auto md:min-h-[100svh] md:flex-row md:items-center md:px-10 md:py-24"
+    >
+      <div className="mx-auto flex h-full w-full max-w-[1400px] flex-col justify-between gap-2 md:grid md:h-auto md:grid-cols-12 md:items-center md:gap-6">
+        {/* Left / Mobile Top: Editorial title & progress */}
+        <div className="shrink-0 md:col-span-4">
           <p className="eyebrow flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
             03 &middot; Fokus Operasional
           </p>
           <KineticHeadline
-            className="display mt-4 text-[clamp(2.2rem,4.8vw,4.2rem)] text-ink"
+            className="display mt-2.5 text-[clamp(1.65rem,6.6vw,2.2rem)] text-ink md:mt-4 md:text-[clamp(2.2rem,4.8vw,4.2rem)]"
             lines={[
               headingLine1 || 'Ruang Lingkup',
               <>
@@ -107,16 +139,16 @@ export function PembinaanSection() {
               </>,
             ]}
           />
-          <p className="mt-4 max-w-[22rem] text-[14.5px] leading-relaxed text-ink-muted md:mt-5 md:text-[15.5px]">
+          <p className="mt-2 max-w-[24rem] text-[13px] leading-snug text-ink-muted md:mt-5 md:max-w-[22rem] md:text-[15.5px] md:leading-relaxed">
             {description}
           </p>
 
-          <div className="mt-6 max-w-[16rem] md:mt-8">
-            <div className="flex items-center justify-between font-mono text-[10.5px] tracking-[0.16em] text-ink-muted uppercase">
+          <div className="mt-3 max-w-[15rem] md:mt-8 md:max-w-[16rem]">
+            <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-ink-muted uppercase md:text-[10.5px]">
               <span ref={labelRef}>TAHAP 01 / {totalFormatted}</span>
               <span>TERPADU</span>
             </div>
-            <div className="relative mt-2.5 h-[3px] w-full overflow-hidden rounded-full bg-ink/10">
+            <div className="relative mt-2 h-[3px] w-full overflow-hidden rounded-full bg-ink/10 md:mt-2.5">
               <div
                 ref={barRef}
                 className="absolute inset-y-0 left-0 w-full origin-left bg-accent-deep will-change-transform"
@@ -127,13 +159,84 @@ export function PembinaanSection() {
         </div>
 
         {/* Center: Persistent 3D Laptop viewport window with subtle HUD ring */}
-        <div className="relative flex h-[170px] items-center justify-center md:col-span-4 md:h-[440px]" aria-hidden="true">
-          <div className="pointer-events-none aspect-square w-[160px] rounded-full border border-ink/[0.08] md:w-[320px]" />
-          <div className="pointer-events-none absolute aspect-square w-[125px] rounded-full border border-dashed border-accent/30 md:w-[250px]" />
+        <div
+          className="relative flex min-h-[150px] flex-1 items-center justify-center md:col-span-4 md:h-[440px] md:flex-none"
+          aria-hidden="true"
+        >
+          <div className="pointer-events-none aspect-square w-[132px] rounded-full border border-ink/[0.08] md:w-[320px]" />
+          <div className="pointer-events-none absolute aspect-square w-[102px] rounded-full border border-dashed border-accent/30 md:w-[250px]" />
         </div>
 
-        {/* Right: Sequentially activated step cards */}
-        <div className="grid gap-3 md:col-span-4 md:gap-4">
+        {/* Mobile Bottom: Interactive Step Switcher (Tab 01 / 02 / 03 + Full Active Card) */}
+        {currentMobileStep && (
+          <div className="shrink-0 md:hidden">
+            <div
+              role="tablist"
+              aria-label="Pilih tahap ruang lingkup pembinaan"
+              className="mb-2.5 flex gap-2"
+            >
+              {processSteps.map((step, i) => {
+                const displayIndex = step.index || String(i + 1).padStart(2, '0');
+                const isSelected = i === mobileStepIndex;
+                const isDone = i < activeIndex;
+                return (
+                  <button
+                    key={step.id || displayIndex}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    aria-controls="mobile-step-panel"
+                    onClick={() => handleSelectStep(i)}
+                    className={`btn-press flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-full border px-2.5 py-2 font-mono text-[10.5px] font-semibold tracking-[0.12em] uppercase transition-colors ${
+                      isSelected
+                        ? 'border-transparent bg-accent-blue text-[#FFF3E3] shadow-sm dark:bg-accent-gold dark:text-[#080616]'
+                        : 'glass-pill border-line text-ink-muted hover:text-ink'
+                    }`}
+                  >
+                    {isDone && !isSelected ? (
+                      <span className="grid h-3.5 w-3.5 shrink-0 place-items-center rounded-full bg-accent-blue text-[#FFF3E3] dark:bg-accent-gold dark:text-[#080616]">
+                        <CheckIcon size={9} weight="bold" />
+                      </span>
+                    ) : (
+                      <span
+                        className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                          isSelected ? 'bg-[#FFF3E3] dark:bg-[#080616]' : 'bg-ink-muted/50'
+                        }`}
+                      />
+                    )}
+                    <span>{displayIndex}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <article
+              id="mobile-step-panel"
+              role="tabpanel"
+              className="rounded-[22px] border border-panel-dark-border bg-panel-dark p-4 text-panel-dark-ink shadow-lift transition-all duration-300"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#F5C46B]">
+                  {currentMobileStep.index || String(mobileStepIndex + 1).padStart(2, '0')}
+                </span>
+                <span className="truncate font-mono text-[10px] tracking-[0.14em] text-panel-dark-muted uppercase">
+                  {currentMobileStep.meta}
+                </span>
+              </div>
+
+              <h3 className="mt-2 text-[17px] leading-snug font-semibold tracking-tight text-panel-dark-ink">
+                {currentMobileStep.title}
+              </h3>
+
+              <p className="mt-1.5 text-[13px] leading-relaxed text-panel-dark-muted">
+                {currentMobileStep.body}
+              </p>
+            </article>
+          </div>
+        )}
+
+        {/* Desktop Right: Sequentially activated vertical step cards */}
+        <div className="hidden gap-4 md:col-span-4 md:grid">
           {processSteps.map((step, i) => {
             const displayIndex = step.index || String(i + 1).padStart(2, '0');
             return (
@@ -142,7 +245,8 @@ export function PembinaanSection() {
                 ref={(el) => {
                   stepRefs.current[i] = el;
                 }}
-                className="step-card card-light rounded-[24px] p-5 md:p-6"
+                onClick={() => handleSelectStep(i)}
+                className="step-card card-light cursor-pointer rounded-[24px] p-6"
               >
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
@@ -156,13 +260,13 @@ export function PembinaanSection() {
                   </span>
                 </div>
 
-                <h3 className="mt-3 text-[18px] leading-snug font-semibold tracking-tight break-words md:text-[20px]">
+                <h3 className="mt-3 text-[20px] leading-snug font-semibold tracking-tight break-words">
                   {step.title}
                 </h3>
 
                 <div className="step-body">
                   <div>
-                    <p className="pt-2.5 text-[13.5px] leading-relaxed break-words opacity-75 md:text-[14px]">
+                    <p className="pt-2.5 text-[14px] leading-relaxed break-words opacity-85">
                       {step.body}
                     </p>
                   </div>

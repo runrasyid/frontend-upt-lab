@@ -8,7 +8,6 @@ import {
   CheckCircleIcon,
   ChartBarIcon,
   CompassIcon,
-  DatabaseIcon,
   DownloadSimpleIcon,
   FileTextIcon,
   ListChecksIcon,
@@ -309,10 +308,14 @@ export function DashboardPage() {
               Ke Landing Page
             </button>
 
-            <div className="flex items-center gap-2">
-              <span className="grid h-8 w-8 place-items-center rounded-xl bg-ink text-paper">
-                <DatabaseIcon size={16} weight="bold" />
-              </span>
+            <div className="flex items-center gap-2.5">
+              <img
+                src="/logo-upt-mark.png"
+                alt="Logo UPT Laboratorium"
+                width={38}
+                height={20}
+                className="h-7 w-auto shrink-0 object-contain"
+              />
               <div>
                 <p className="text-[14px] leading-tight font-bold tracking-tight text-ink">
                   Dashboard Konten UPT Lab

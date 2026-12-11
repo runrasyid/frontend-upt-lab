@@ -11,6 +11,7 @@ import { startScroll, stopScroll, gsap } from '../animations/smoothScroll';
 import { useTheme } from '../hooks/useTheme';
 import { useDemoDb } from '../hooks/useDemoDb';
 import { isExternalHref, openSmartHref } from '../router';
+import { BrandLogo } from './BrandLogo';
 import type { NavLinkItem } from '../data/demo.js';
 
 const MAX_INLINE_LINKS = 5;
@@ -93,10 +94,9 @@ export function Navbar() {
           href="#beranda"
           data-nav-item
           onClick={(e) => handleLinkClick({ href: '#beranda', newTab: false }, e)}
-          className="glass-pill max-w-[13rem] justify-self-start truncate rounded-full px-4 py-2.5 text-[15px] font-extrabold tracking-tight text-ink md:bg-transparent md:px-0 md:py-0 md:shadow-none md:backdrop-blur-none md:[border:none]"
+          className="glass-pill max-w-[16rem] justify-self-start rounded-full px-3.5 py-2 text-ink md:bg-transparent md:px-0 md:py-0 md:shadow-none md:backdrop-blur-none md:[border:none]"
         >
-          {brandText || 'UPT LAB'}
-          <span className="text-accent">.</span>
+          <BrandLogo variant="navbar" brandText={brandText} />
         </a>
 
         {/* Center pill: auto-hides if empty, groups extra items cleanly into "Lainnya" if > 5 links */}
@@ -192,10 +192,10 @@ export function Navbar() {
               target={cta.newTab ? '_blank' : undefined}
               rel={cta.newTab ? 'noopener noreferrer' : undefined}
               onClick={(e) => handleLinkClick(cta, e)}
-              className="btn-press group hidden items-center gap-2 rounded-full bg-ink py-2 pr-2 pl-5 text-[14px] font-semibold whitespace-nowrap text-paper shadow-[0_10px_24px_-10px_rgba(17,18,20,0.6)] sm:inline-flex"
+              className="btn-press group hidden items-center gap-2 rounded-full bg-accent-blue py-2 pr-2 pl-5 text-[14px] font-semibold whitespace-nowrap text-[#FFF3E3] shadow-[0_10px_24px_-10px_rgba(15,66,192,0.55)] sm:inline-flex dark:bg-accent-gold dark:text-[#080616] dark:shadow-[0_10px_24px_-10px_rgba(245,196,107,0.38)]"
             >
               <span className="max-w-[11rem] truncate">{cta.label}</span>
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-paper/15 transition-transform duration-300 group-hover:rotate-45">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#FFF3E3]/18 transition-transform duration-300 group-hover:rotate-45 dark:bg-[#080616]/15">
                 <ArrowUpRightIcon size={16} weight="bold" />
               </span>
             </a>
@@ -257,7 +257,7 @@ export function Navbar() {
             rel={cta.newTab ? 'noopener noreferrer' : undefined}
             tabIndex={open ? 0 : -1}
             onClick={(e) => handleLinkClick(cta, e)}
-            className="btn-press mt-2 flex items-center justify-between rounded-2xl bg-ink px-5 py-4 text-[16px] font-semibold text-paper"
+            className="btn-press mt-2 flex items-center justify-between rounded-2xl bg-accent-blue px-5 py-4 text-[16px] font-semibold text-[#FFF3E3] dark:bg-accent-gold dark:text-[#080616]"
           >
             <span className="truncate">{cta.label}</span>
             <ArrowUpRightIcon size={18} weight="bold" className="shrink-0" />

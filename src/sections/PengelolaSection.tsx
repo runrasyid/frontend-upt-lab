@@ -479,10 +479,10 @@ export function PengelolaSection() {
           <a
             href="/organisasiupt"
             onClick={handleGoOrganisasi}
-            className="btn-press group inline-flex shrink-0 items-center gap-2.5 rounded-full bg-ink py-2.5 pr-2.5 pl-5 text-[14px] font-semibold text-paper shadow-[0_12px_26px_-12px_rgba(17,18,20,0.6)]"
+            className="btn-press group inline-flex shrink-0 items-center gap-2.5 rounded-full bg-accent-blue py-2.5 pr-2.5 pl-5 text-[14px] font-semibold text-[#FFF3E3] shadow-[0_12px_26px_-12px_rgba(15,66,192,0.55)] dark:bg-accent-gold dark:text-[#080616] dark:shadow-[0_12px_26px_-12px_rgba(245,196,107,0.35)]"
           >
             Selengkapnya
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-paper/15 transition-transform duration-300 group-hover:rotate-45">
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-[#FFF3E3]/18 transition-transform duration-300 group-hover:rotate-45 dark:bg-[#080616]/15">
               <ArrowUpRightIcon size={15} weight="bold" />
             </span>
           </a>

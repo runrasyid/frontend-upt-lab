@@ -82,26 +82,26 @@ function FacilityDiagram({ kind }: { kind: DemoFacility['visual'] }) {
   if (kind === 'network') {
     return (
       <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet" className="h-full w-full" fill="none" aria-hidden="true">
-        <rect width="320" height="180" fill="#111214" />
-        <g stroke="#FFFFFF" strokeOpacity="0.08">
+        <rect width="320" height="180" fill="#080616" />
+        <g stroke="#FFF3E3" strokeOpacity="0.08">
           <path d="M24 45 H296 M24 90 H296 M24 135 H296" />
           <path d="M80 20 V160 M160 20 V160 M240 20 V160" />
         </g>
         <path
           d="M160 34 L208 52 V92 C208 122 186 140 160 150 C134 140 112 122 112 92 V52 Z"
-          fill="#1B1D24"
-          stroke="#7E7CA8"
-          strokeWidth="1.5"
+          fill="#121028"
+          stroke="#0F42C0"
+          strokeWidth="1.6"
         />
         <path
           d="M44 102 L76 102 L90 78 L106 118 L124 88 L144 96 L160 66 L176 110 L194 84 L212 102 L276 102"
-          stroke="#A8A6D6"
+          stroke="#F5C46B"
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <circle cx="160" cy="66" r="4" fill="#F8F9FA" />
-        <text x="30" y="34" fill="#9FA6B2" fontFamily="JetBrains Mono, monospace" fontSize="9" letterSpacing="1.4">
+        <circle cx="160" cy="66" r="4" fill="#FAF4EB" />
+        <text x="30" y="34" fill="#B5AFC9" fontFamily="JetBrains Mono, monospace" fontSize="9" letterSpacing="1.4">
           JARINGAN &amp; KELISTRIKAN · SIAGA
         </text>
       </svg>
@@ -474,7 +474,7 @@ export function LayananSection() {
                     {/* Technical SVG / Custom SVG / Image visual */}
                     <div
                       className={`mt-3.5 h-[clamp(124px,21svh,196px)] w-full overflow-hidden rounded-2xl border border-line ${
-                        isDarkVisualBg ? 'bg-[#111214]' : 'bg-canvas'
+                        isDarkVisualBg ? 'bg-panel-dark' : 'bg-canvas'
                       }`}
                     >
                       <div data-card-diagram className="h-full w-full scale-[1.06] will-change-transform">

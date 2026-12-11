@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowUpRightIcon, CheckIcon, ClockIcon, EnvelopeSimpleIcon, MapPinIcon, XIcon } from '@phosphor-icons/react';
 import { KineticHeadline } from '../components/KineticHeadline';
+import { BrandLogo } from '../components/BrandLogo';
 import { useDemoDb } from '../hooks/useDemoDb';
 import { isExternalHref, openSmartHref } from '../router';
 
@@ -27,10 +28,14 @@ export function DaftarFooterSection() {
     <footer id="daftar" className="relative z-20 bg-canvas px-5 pt-16 pb-12 md:px-10 md:pt-28 md:pb-16">
       <div className="mx-auto max-w-[1400px]">
         {/* CTA Banner */}
-        <div className="relative overflow-hidden rounded-[32px] border border-panel-dark-border bg-panel-dark px-7 py-14 text-panel-dark-ink shadow-[0_36px_80px_-34px_rgba(17,18,20,0.65)] md:px-14 md:py-20">
+        <div className="relative overflow-hidden rounded-[32px] border border-panel-dark-border bg-panel-dark px-7 py-14 text-panel-dark-ink shadow-[0_36px_80px_-34px_rgba(8,6,22,0.68)] md:px-14 md:py-20">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-28 -right-24 h-[380px] w-[380px] rounded-full bg-[radial-gradient(circle,rgba(126,124,168,0.34),rgba(126,124,168,0)_68%)]"
+            className="pointer-events-none absolute -top-28 -right-24 h-[400px] w-[400px] rounded-full bg-[radial-gradient(circle,rgba(15,66,192,0.44),rgba(15,66,192,0)_68%)]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-32 -left-24 h-[340px] w-[340px] rounded-full bg-[radial-gradient(circle,rgba(245,196,107,0.16),rgba(245,196,107,0)_68%)]"
           />
           <div className="relative grid grid-cols-1 gap-8 md:grid-cols-12 md:items-end">
             <div className="md:col-span-8">
@@ -44,7 +49,7 @@ export function DaftarFooterSection() {
                   'Siap Mengembangkan',
                   'Hardskill & Softskill',
                   <>
-                    Bersama <span className="text-[#A8A6D6]">UPT 2026?</span>
+                    Bersama <span className="text-[#F5C46B]">UPT 2026?</span>
                   </>,
                 ]}
               />
@@ -57,10 +62,10 @@ export function DaftarFooterSection() {
               <button
                 type="button"
                 onClick={() => setModalOpen(true)}
-                className="btn-press group inline-flex items-center gap-3 rounded-full bg-[#F8F9FA] py-2.5 pr-2.5 pl-6 text-[15px] font-semibold text-[#111214] shadow-lg"
+                className="btn-press group inline-flex items-center gap-3 rounded-full bg-[#F5C46B] py-2.5 pr-2.5 pl-6 text-[15px] font-semibold text-[#080616] shadow-lg"
               >
                 Daftar Sekarang
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-[#111214] text-[#F8F9FA] transition-transform duration-300 group-hover:rotate-45">
+                <span className="grid h-9 w-9 place-items-center rounded-full bg-[#080616] text-[#F5C46B] transition-transform duration-300 group-hover:rotate-45">
                   <ArrowUpRightIcon size={16} weight="bold" />
                 </span>
               </button>
@@ -74,10 +79,9 @@ export function DaftarFooterSection() {
             <a
               href="#beranda"
               onClick={(e) => openSmartHref('#beranda', { event: e })}
-              className="text-[18px] font-extrabold tracking-tight text-ink"
+              className="inline-flex items-center"
             >
-              {brandText}
-              <span className="text-accent">.</span>
+              <BrandLogo variant="footer" brandText={brandText} />
             </a>
             <p className="mt-3 max-w-[26rem] text-[14px] leading-relaxed text-ink-muted">
               Unit Pelaksana Teknis Laboratorium Komputer dan Bahasa Institut Widya Pratama yang mendukung operasional teknis,

@@ -22,7 +22,7 @@ export function useTheme() {
 
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', isDark ? '#0C0D11' : '#F4F5F7');
+      meta.setAttribute('content', isDark ? '#080616' : '#FFF3E3');
     }
 
     try {

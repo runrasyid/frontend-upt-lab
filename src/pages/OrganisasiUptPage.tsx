@@ -2,6 +2,7 @@ import { useMemo, useState, type MouseEvent } from 'react';
 import { ArrowLeftIcon, MoonIcon, SunIcon, UsersThreeIcon } from '@phosphor-icons/react';
 import type { DemoOrgMember, OrgCategory } from '../data/demo.js';
 import { AvatarIllustration } from '../components/AvatarIllustration';
+import { BrandLogo } from '../components/BrandLogo';
 import { useTheme } from '../hooks/useTheme';
 import { useDemoDb } from '../hooks/useDemoDb';
 import { navigateTo } from '../router';
@@ -102,8 +103,8 @@ export function OrganisasiUptPage() {
               <ArrowLeftIcon size={15} weight="bold" />
               Beranda
             </a>
-            <span className="hidden text-[15px] font-extrabold tracking-tight text-ink sm:inline">
-              UPT LAB<span className="text-accent">.</span>
+            <span className="hidden sm:inline-flex">
+              <BrandLogo variant="compact" brandText={db.navigation.brandText} />
             </span>
           </div>
 

@@ -136,17 +136,17 @@ export function LaptopModel() {
         <group rotation={[Math.PI / 2 - 0.22, 0, 0.08]}>
           <mesh>
             <torusGeometry args={[0.86, 0.0032, 8, 160]} />
-            <meshBasicMaterial ref={registerMat(0)} color="#7E7CA8" transparent opacity={0} depthWrite={false} />
+            <meshBasicMaterial ref={registerMat(0)} color="#0F42C0" transparent opacity={0} depthWrite={false} />
           </mesh>
           <mesh ref={satellite}>
             <sphereGeometry args={[0.014, 16, 16]} />
-            <meshBasicMaterial ref={registerMat(2)} color="#5B598A" transparent opacity={0} depthWrite={false} />
+            <meshBasicMaterial ref={registerMat(2)} color="#F5C46B" transparent opacity={0} depthWrite={false} />
           </mesh>
         </group>
         <group rotation={[Math.PI / 2 + 0.36, 0.2, 0]}>
           <mesh>
             <torusGeometry args={[1.02, 0.0022, 8, 180]} />
-            <meshBasicMaterial ref={registerMat(1)} color="#9A9DB0" transparent opacity={0} depthWrite={false} />
+            <meshBasicMaterial ref={registerMat(1)} color="#F5C46B" transparent opacity={0} depthWrite={false} />
           </mesh>
         </group>
       </group>

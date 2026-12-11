@@ -1,11 +1,20 @@
-import { useEffect, useRef } from 'react';
-import { CheckIcon } from '@phosphor-icons/react';
+import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { ArrowLeftIcon, ArrowRightIcon, CheckIcon } from '@phosphor-icons/react';
 import type { DemoPillar } from '../data/demo.js';
 import { KineticHeadline } from '../components/KineticHeadline';
 import { ScrubRevealText } from '../components/ScrubRevealText';
 import { CustomVisual } from '../components/CustomVisual';
-import { gsap, prefersReducedMotion } from '../animations/smoothScroll';
+import {
+  gsap,
+  ScrollTrigger,
+  prefersReducedMotion,
+  scrollByDelta,
+  scrollToTarget,
+} from '../animations/smoothScroll';
 import { useDemoDb } from '../hooks/useDemoDb';
+
+const DWELL = 0.04;
+const GLIDE_SPAN = 1 - DWELL * 2;
 
 function PillarIllustration({ kind }: { kind: DemoPillar['visual'] }) {
   if (kind === 'student') {
@@ -92,28 +101,28 @@ function PillarIllustration({ kind }: { kind: DemoPillar['visual'] }) {
   if (kind === 'infra') {
     return (
       <svg viewBox="0 0 360 190" className="h-full w-full" fill="none" aria-hidden="true">
-        <rect width="360" height="190" fill="#171922" />
-        <g stroke="#FFFFFF" strokeOpacity="0.06">
+        <rect width="360" height="190" fill="#080616" />
+        <g stroke="#FFF3E3" strokeOpacity="0.06">
           <path d="M0 38 H360 M0 76 H360 M0 114 H360 M0 152 H360" />
           <path d="M60 0 V190 M120 0 V190 M180 0 V190 M240 0 V190 M300 0 V190" />
         </g>
 
-        <path d="M66 95 H134 M226 95 H294" stroke="#A8A6D6" strokeWidth="1.6" strokeDasharray="4 4" />
+        <path d="M66 95 H134 M226 95 H294" stroke="#F5C46B" strokeWidth="1.6" strokeDasharray="4 4" />
 
         <g transform="translate(34, 44)">
-          <rect width="64" height="102" rx="10" fill="#202330" stroke="#A8A6D6" strokeOpacity="0.35" strokeWidth="1.3" />
+          <rect width="64" height="102" rx="10" fill="#121028" stroke="#0F42C0" strokeOpacity="0.65" strokeWidth="1.3" />
           {[0, 1, 2, 3].map((row) => (
             <g key={row} transform={`translate(10, ${13 + row * 21})`}>
-              <rect width="44" height="13" rx="3.5" fill={row === 0 ? '#5B598A' : '#14161F'} />
-              <circle cx="36" cy="6.5" r="2.2" fill={row < 2 ? '#5FAF8C' : '#A8A6D6'} />
-              <rect x="6" y="5" width="18" height="3" rx="1.5" fill="#FFFFFF" fillOpacity="0.35" />
+              <rect width="44" height="13" rx="3.5" fill={row === 0 ? '#0F42C0' : '#0B091D'} />
+              <circle cx="36" cy="6.5" r="2.2" fill={row < 2 ? '#5FAF8C' : '#F5C46B'} />
+              <rect x="6" y="5" width="18" height="3" rx="1.5" fill="#FFF3E3" fillOpacity="0.4" />
             </g>
           ))}
         </g>
 
         <g transform="translate(134, 34)">
-          <rect width="92" height="122" rx="14" fill="#232736" stroke="#A8A6D6" strokeOpacity="0.6" strokeWidth="1.5" />
-          <circle cx="46" cy="48" r="25" fill="#171922" stroke="#7E7CA8" strokeWidth="1.5" />
+          <rect width="92" height="122" rx="14" fill="#141130" stroke="#F5C46B" strokeOpacity="0.65" strokeWidth="1.5" />
+          <circle cx="46" cy="48" r="25" fill="#080616" stroke="#0F42C0" strokeWidth="1.6" />
           <path
             d="M27 48 H36 L41 36 L47 60 L53 43 L57 48 H65"
             stroke="#5FAF8C"
@@ -121,21 +130,21 @@ function PillarIllustration({ kind }: { kind: DemoPillar['visual'] }) {
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <rect x="18" y="86" width="56" height="8" rx="4" fill="#171922" />
-          <rect x="18" y="86" width="44" height="8" rx="4" fill="#A8A6D6" />
+          <rect x="18" y="86" width="56" height="8" rx="4" fill="#080616" />
+          <rect x="18" y="86" width="44" height="8" rx="4" fill="#F5C46B" />
           <circle cx="24" cy="105" r="2.5" fill="#5FAF8C" />
-          <rect x="31" y="103" width="38" height="4" rx="2" fill="#FFFFFF" fillOpacity="0.38" />
+          <rect x="31" y="103" width="38" height="4" rx="2" fill="#FFF3E3" fillOpacity="0.42" />
         </g>
 
         <g transform="translate(262, 44)">
-          <rect width="64" height="102" rx="10" fill="#202330" stroke="#A8A6D6" strokeOpacity="0.35" strokeWidth="1.3" />
-          <rect x="11" y="14" width="42" height="28" rx="5" fill="#14161F" stroke="#FFFFFF" strokeOpacity="0.14" />
-          <path d="M19 31 L27 23 L34 28 L44 19" stroke="#A8A6D6" strokeWidth="1.8" strokeLinecap="round" />
-          <rect x="11" y="52" width="19" height="18" rx="4" fill="#14161F" />
+          <rect width="64" height="102" rx="10" fill="#121028" stroke="#0F42C0" strokeOpacity="0.65" strokeWidth="1.3" />
+          <rect x="11" y="14" width="42" height="28" rx="5" fill="#0B091D" stroke="#FFF3E3" strokeOpacity="0.14" />
+          <path d="M19 31 L27 23 L34 28 L44 19" stroke="#F5C46B" strokeWidth="1.8" strokeLinecap="round" />
+          <rect x="11" y="52" width="19" height="18" rx="4" fill="#0B091D" />
           <circle cx="20.5" cy="61" r="3" fill="#5FAF8C" />
-          <rect x="34" y="52" width="19" height="18" rx="4" fill="#14161F" />
-          <circle cx="43.5" cy="61" r="3" fill="#A8A6D6" />
-          <rect x="11" y="78" width="42" height="11" rx="3.5" fill="#5B598A" fillOpacity="0.55" />
+          <rect x="34" y="52" width="19" height="18" rx="4" fill="#0B091D" />
+          <circle cx="43.5" cy="61" r="3" fill="#F5C46B" />
+          <rect x="11" y="78" width="42" height="11" rx="3.5" fill="#0F42C0" fillOpacity="0.72" />
         </g>
       </svg>
     );
@@ -229,36 +238,197 @@ function PillarIllustration({ kind }: { kind: DemoPillar['visual'] }) {
 }
 
 export function TentangSection() {
-  const ref = useRef<HTMLElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const pinRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const bgWordRef = useRef<HTMLDivElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
+  const stRef = useRef<ScrollTrigger | null>(null);
+
+  const dragState = useRef({ active: false, dragging: false, lastX: 0, pointerId: -1 });
+  const wasDraggingRef = useRef(false);
+  const activeIdxRef = useRef(0);
+
   const { db } = useDemoDb();
   const { about, pillars } = db;
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const safeActiveIndex = Math.min(activeIndex, Math.max(0, pillars.length - 1));
+
+  const getDistance = useCallback(() => {
+    const pin = pinRef.current;
+    const track = trackRef.current;
+    if (!pin || !track) return 0;
+    return Math.max(0, track.scrollWidth - pin.clientWidth);
+  }, []);
+
+  const scrollToCard = useCallback(
+    (index: number) => {
+      const st = stRef.current;
+      if (!st || pillars.length <= 1) return;
+      const clamped = Math.max(0, Math.min(pillars.length - 1, index));
+      const maxIdx = Math.max(1, pillars.length - 1);
+      const cardRatio = clamped / maxIdx;
+      const targetProgress =
+        clamped === 0 ? 0.01 : clamped === pillars.length - 1 ? 0.99 : DWELL + cardRatio * GLIDE_SPAN;
+      const targetY = st.start + targetProgress * (st.end - st.start);
+      scrollToTarget(targetY, 0.9);
+    },
+    [pillars.length],
+  );
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el || prefersReducedMotion()) return;
-    const ctx = gsap.context(() => {
-      gsap.from('[data-pillar]', {
-        y: 60,
-        opacity: 0,
-        duration: 1,
-        ease: 'power3.out',
-        stagger: 0.12,
-        scrollTrigger: { trigger: '[data-pillar-grid]', start: 'top 85%', once: true },
-      });
-    }, el);
-    return () => ctx.revert();
-  }, [pillars.length]);
+    const section = sectionRef.current;
+    const pin = pinRef.current;
+    const track = trackRef.current;
+    if (!section || !pin || !track) return;
 
-  const gridColsClass =
-    pillars.length === 1
-      ? 'md:grid-cols-1 max-w-[520px]'
-      : pillars.length === 2
-        ? 'md:grid-cols-2'
-        : 'md:grid-cols-3';
+    const reduce = prefersReducedMotion();
+    const count = Math.max(1, pillars.length);
+
+    const ctx = gsap.context(() => {
+      const diagrams = track.querySelectorAll<HTMLElement>('[data-pillar-diagram]');
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: pin,
+          start: 'top top',
+          end: () => `+=${Math.max(getDistance() * 1.25, window.innerHeight * (count === 1 ? 0.75 : 1.55))}`,
+          pin: true,
+          scrub: reduce ? 0.35 : 0.85,
+          invalidateOnRefresh: true,
+          anticipatePin: 1,
+          onRefresh: (self) => {
+            stRef.current = self;
+          },
+          onUpdate: (self) => {
+            stRef.current = self;
+            const glide = gsap.utils.clamp(0, 1, (self.progress - DWELL) / GLIDE_SPAN);
+            if (progressBarRef.current) {
+              progressBarRef.current.style.transform = `scaleX(${Math.max(0.04, glide).toFixed(4)})`;
+            }
+            const idx = count <= 1 ? 0 : Math.min(count - 1, Math.max(0, Math.round(glide * (count - 1))));
+            if (idx !== activeIdxRef.current) {
+              activeIdxRef.current = idx;
+              setActiveIndex(idx);
+            }
+          },
+        },
+      });
+
+      stRef.current = tl.scrollTrigger ?? null;
+
+      tl.set({}, {}, 0);
+      tl.fromTo(
+        track,
+        { x: 0 },
+        { x: () => -getDistance(), duration: GLIDE_SPAN, ease: 'none' },
+        DWELL,
+      );
+      tl.set({}, {}, 1);
+
+      if (diagrams.length > 0 && !reduce && count > 1) {
+        tl.fromTo(
+          diagrams,
+          { xPercent: 4 },
+          { xPercent: -4, duration: GLIDE_SPAN, ease: 'none' },
+          DWELL,
+        );
+      }
+
+      if (bgWordRef.current) {
+        tl.fromTo(
+          bgWordRef.current,
+          { xPercent: -10 },
+          { xPercent: 10, duration: 1, ease: 'none' },
+          0,
+        );
+      }
+    }, section);
+
+    let lastWidth = track.scrollWidth;
+    const ro = new ResizeObserver(() => {
+      if (Math.abs(track.scrollWidth - lastWidth) > 2) {
+        lastWidth = track.scrollWidth;
+        ScrollTrigger.refresh();
+      }
+    });
+    ro.observe(track);
+
+    const onWheel = (e: WheelEvent) => {
+      const st = stRef.current;
+      if (!st || !st.isActive) return;
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 2) return;
+      const canScrollRight = e.deltaX > 0 && st.progress < 0.995;
+      const canScrollLeft = e.deltaX < 0 && st.progress > 0.005;
+      if (!canScrollRight && !canScrollLeft) return;
+      e.preventDefault();
+      const distance = Math.max(1, getDistance());
+      const scrollSpan = Math.max(1, st.end - st.start);
+      const ratio = (scrollSpan * GLIDE_SPAN) / distance;
+      scrollByDelta(e.deltaX * ratio);
+    };
+    pin.addEventListener('wheel', onWheel, { passive: false });
+
+    return () => {
+      pin.removeEventListener('wheel', onWheel);
+      ro.disconnect();
+      stRef.current = null;
+      ctx.revert();
+    };
+  }, [getDistance, pillars.length]);
+
+  const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    if ((e.target as HTMLElement).closest('button, a')) return;
+    dragState.current = {
+      active: true,
+      dragging: false,
+      lastX: e.clientX,
+      pointerId: e.pointerId,
+    };
+  };
+
+  const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const state = dragState.current;
+    if (!state.active) return;
+    const dx = e.clientX - state.lastX;
+    if (!state.dragging) {
+      if (Math.abs(dx) < 6) return;
+      state.dragging = true;
+      wasDraggingRef.current = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+    state.lastX = e.clientX;
+    const st = stRef.current;
+    if (!st) return;
+    const distance = Math.max(1, getDistance());
+    const scrollSpan = Math.max(1, st.end - st.start);
+    const ratio = (scrollSpan * GLIDE_SPAN) / distance;
+    scrollByDelta(-dx * ratio);
+  };
+
+  const endDrag = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const state = dragState.current;
+    if (!state.active) return;
+    if (state.dragging) {
+      if (e.currentTarget.hasPointerCapture(state.pointerId)) {
+        e.currentTarget.releasePointerCapture(state.pointerId);
+      }
+      requestAnimationFrame(() => {
+        wasDraggingRef.current = false;
+      });
+    }
+    dragState.current = { active: false, dragging: false, lastX: 0, pointerId: -1 };
+  };
+
+  const totalFormatted = String(pillars.length).padStart(2, '0');
+  const currentFormatted = String(safeActiveIndex + 1).padStart(2, '0');
 
   return (
-    <section ref={ref} id="tentang" className="relative z-20 px-5 pt-24 pb-24 md:px-10 md:pt-36 md:pb-36">
-      <div className="mx-auto max-w-[1400px]">
+    <section ref={sectionRef} id="tentang" className="relative z-20">
+      {/* Editorial Intro */}
+      <div className="mx-auto max-w-[1400px] px-5 pt-24 pb-12 md:px-10 md:pt-36 md:pb-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="md:col-span-7">
             <p className="eyebrow flex items-center gap-2">
@@ -279,78 +449,202 @@ export function TentangSection() {
             />
           </div>
         </div>
+      </div>
 
-        <div data-pillar-grid className={`mt-16 grid grid-cols-1 gap-4 md:mt-24 md:gap-5 ${gridColsClass}`}>
-          {pillars.map((p, idx) => {
-            const dark = p.tone === 'dark';
-            const displayIndex = p.index || String(idx + 1).padStart(2, '0');
-            return (
-              <article
-                key={p.id || displayIndex}
-                data-pillar
-                className={`group relative flex flex-col rounded-[28px] border p-6 transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:-translate-y-2 md:p-7 ${
-                  dark
-                    ? 'border-panel-dark-border bg-panel-dark text-panel-dark-ink shadow-[0_30px_60px_-30px_rgba(17,18,20,0.6)] hover:border-accent/70'
-                    : 'card-light text-ink hover:border-ink hover:shadow-lift'
-                }`}
+      {/* Horizontal Scroll-to-Right Pinned Pillar Cards */}
+      <div
+        ref={pinRef}
+        className="relative flex h-[100svh] min-h-[580px] w-full flex-col justify-between overflow-hidden pt-[4.5rem] pb-4 md:pt-20 md:pb-6"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-1/2 -z-10 -translate-y-1/2 select-none overflow-hidden"
+        >
+          <div
+            ref={bgWordRef}
+            className="whitespace-nowrap text-[clamp(6rem,17vw,15rem)] leading-none font-extrabold tracking-[-0.06em] text-ink/[0.045]"
+          >
+            PERAN UTAMA &middot; GARDA TERDEPAN &middot; UPT LABORATORIUM
+          </div>
+        </div>
+
+        {/* Controls Header */}
+        <div className="mx-auto flex w-full max-w-[1400px] shrink-0 flex-wrap items-end justify-between gap-3 px-5 md:px-10">
+          <div>
+            <p className="eyebrow flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+              01 &middot; Pilar Operasional
+            </p>
+            <h3 className="display mt-2 text-[clamp(1.65rem,3.4vw,3rem)] text-ink">
+              Tiga fokus utama <span className="text-ink-muted">UPT Laboratorium.</span>
+            </h3>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            {pillars.length > 1 && <span className="eyebrow hidden lg:inline">Gulir / geser ke kanan</span>}
+
+            {pillars.length > 1 && (
+              <div
+                className="glass-pill hidden max-w-[18rem] items-center gap-1 overflow-x-auto rounded-full p-1 [scrollbar-width:none] sm:flex"
+                role="tablist"
+                aria-label="Pilih pilar utama"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span
-                    className={`truncate font-mono text-[11px] tracking-[0.16em] uppercase ${
-                      dark ? 'text-panel-dark-muted' : 'text-ink-muted'
-                    }`}
-                  >
-                    {displayIndex} / {p.title}
-                  </span>
-                  <span
-                    className={`h-2.5 w-2.5 shrink-0 rounded-full border transition-colors duration-500 ${
-                      dark
-                        ? 'border-panel-dark-ink/40 group-hover:border-accent group-hover:bg-accent'
-                        : 'border-ink/25 group-hover:border-ink group-hover:bg-ink'
-                    }`}
-                  />
-                </div>
+                {pillars.map((item, idx) => {
+                  const isActive = idx === safeActiveIndex;
+                  const numLabel = item.index || String(idx + 1).padStart(2, '0');
+                  return (
+                    <button
+                      key={item.id || numLabel}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-label={`Pilar ${numLabel}: ${item.title}`}
+                      onClick={() => scrollToCard(idx)}
+                      className={`rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold tracking-[0.12em] transition-all duration-300 ${
+                        isActive ? 'bg-ink text-paper shadow-sm' : 'text-ink-muted hover:text-ink'
+                      }`}
+                    >
+                      {numLabel}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
-                {/* Editorial SVG / Custom SVG / Image container */}
-                <div
-                  className={`mt-5 aspect-[360/190] w-full overflow-hidden rounded-2xl border ${
-                    dark ? 'border-white/10 bg-[#171922]' : 'border-line bg-canvas'
+            {pillars.length > 1 && (
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => scrollToCard(safeActiveIndex - 1)}
+                  disabled={safeActiveIndex <= 0}
+                  aria-label="Pilar sebelumnya"
+                  className="glass-pill btn-press grid h-9 w-9 place-items-center rounded-full text-ink transition-opacity disabled:pointer-events-none disabled:opacity-35 md:h-10 md:w-10"
+                >
+                  <ArrowLeftIcon size={15} weight="bold" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollToCard(safeActiveIndex + 1)}
+                  disabled={safeActiveIndex >= pillars.length - 1}
+                  aria-label="Pilar berikutnya"
+                  className="glass-pill btn-press grid h-9 w-9 place-items-center rounded-full text-ink transition-opacity disabled:pointer-events-none disabled:opacity-35 md:h-10 md:w-10"
+                >
+                  <ArrowRightIcon size={15} weight="bold" />
+                </button>
+              </div>
+            )}
+
+            <span className="font-mono text-[11px] font-semibold tracking-[0.16em] text-ink-muted">
+              <span className="text-ink">{currentFormatted}</span> / {totalFormatted}
+            </span>
+          </div>
+        </div>
+
+        {/* Horizontal Track */}
+        <div
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          className="flex min-h-0 w-full flex-1 cursor-grab items-center py-2 select-none active:cursor-grabbing md:py-3"
+        >
+          <div
+            ref={trackRef}
+            className="flex w-max items-stretch gap-5 px-5 will-change-transform md:gap-7 md:px-10 lg:px-[max(2.5rem,calc((100vw-1400px)/2+2.5rem))]"
+          >
+            {pillars.map((p, idx) => {
+              const dark = p.tone === 'dark';
+              const isActive = idx === safeActiveIndex;
+              const displayIndex = p.index || String(idx + 1).padStart(2, '0');
+              return (
+                <article
+                  key={p.id || displayIndex}
+                  data-pillar
+                  data-active={isActive}
+                  onClick={() => {
+                    if (wasDraggingRef.current) return;
+                    if (!isActive) scrollToCard(idx);
+                  }}
+                  className={`service-card group relative flex w-[84vw] max-w-[460px] shrink-0 flex-col rounded-[26px] border p-5 backdrop-blur-sm sm:w-[64vw] md:w-[440px] lg:w-[480px] lg:p-6 ${
+                    dark
+                      ? 'border-panel-dark-border bg-panel-dark/95 text-panel-dark-ink shadow-[0_30px_60px_-30px_rgba(8,6,22,0.65)]'
+                      : 'card-light bg-surface/95 text-ink'
                   }`}
                 >
-                  <div className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.03]">
-                    <CustomVisual
-                      mode={p.visualMode}
-                      customSvg={p.customSvg}
-                      imageUrl={p.imageUrl}
-                      alt={p.lead}
-                      fallback={<PillarIllustration kind={p.visual} />}
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`truncate font-mono text-[11px] tracking-[0.16em] uppercase ${
+                        dark ? 'text-panel-dark-muted' : 'text-ink-muted'
+                      }`}
+                    >
+                      {displayIndex} / {p.title}
+                    </span>
+                    <span
+                      className={`h-2.5 w-2.5 shrink-0 rounded-full border transition-colors duration-500 ${
+                        dark
+                          ? 'border-panel-dark-ink/40 group-hover:border-[#F5C46B] group-hover:bg-[#F5C46B]'
+                          : 'border-ink/25 group-hover:border-accent group-hover:bg-accent'
+                      }`}
                     />
                   </div>
-                </div>
 
-                <h3 className="mt-6 text-[clamp(1.35rem,2.05vw,1.8rem)] leading-[1.14] font-semibold tracking-tight break-words">
-                  {p.lead}
-                </h3>
+                  {/* Editorial SVG / Custom SVG / Image container */}
+                  <div
+                    className={`mt-4 h-[clamp(124px,20svh,188px)] w-full overflow-hidden rounded-2xl border ${
+                      dark ? 'border-white/10 bg-panel-dark' : 'border-line bg-canvas'
+                    }`}
+                  >
+                    <div data-pillar-diagram className="h-full w-full scale-[1.06] will-change-transform">
+                      <CustomVisual
+                        mode={p.visualMode}
+                        customSvg={p.customSvg}
+                        imageUrl={p.imageUrl}
+                        alt={p.lead}
+                        fallback={<PillarIllustration kind={p.visual} />}
+                      />
+                    </div>
+                  </div>
 
-                {p.points.length > 0 && (
-                  <ul className={`mt-auto grid gap-2.5 border-t pt-5 ${dark ? 'border-white/10' : 'border-line'}`}>
-                    {p.points.map((pt, ptIdx) => (
-                      <li key={`${ptIdx}-${pt}`} className="flex items-start gap-2.5 text-[13.5px] font-medium">
-                        <span
-                          className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full ${
-                            dark ? 'bg-white/10 text-panel-dark-ink' : 'bg-ink/[0.06] text-ink'
-                          }`}
-                        >
-                          <CheckIcon size={11} weight="bold" />
-                        </span>
-                        <span className="break-words">{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </article>
-            );
-          })}
+                  <h3 className="mt-4 text-[clamp(1.2rem,1.9vw,1.6rem)] leading-[1.18] font-semibold tracking-tight break-words">
+                    {p.lead}
+                  </h3>
+
+                  {p.points.length > 0 && (
+                    <ul
+                      className={`mt-auto grid gap-2 border-t pt-4 ${
+                        dark ? 'border-white/10' : 'border-line'
+                      }`}
+                    >
+                      {p.points.map((pt, ptIdx) => (
+                        <li key={`${ptIdx}-${pt}`} className="flex items-start gap-2.5 text-[13px] font-medium md:text-[13.5px]">
+                          <span
+                            className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full ${
+                              dark ? 'bg-[#F5C46B]/18 text-[#F5C46B]' : 'bg-ink/[0.07] text-ink'
+                            }`}
+                          >
+                            <CheckIcon size={11} weight="bold" />
+                          </span>
+                          <span className="break-words">{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Bottom Progress Rail */}
+        <div className="mx-auto flex w-full max-w-[1400px] shrink-0 items-center justify-between gap-4 px-5 md:px-10">
+          <div className="relative h-[3px] flex-1 overflow-hidden rounded-full bg-ink/10">
+            <div
+              ref={progressBarRef}
+              className="absolute inset-y-0 left-0 w-full origin-left bg-accent-deep will-change-transform"
+              style={{ transform: 'scaleX(0.04)' }}
+            />
+          </div>
+          <span className="eyebrow hidden sm:inline">Gulir untuk melanjutkan</span>
         </div>
       </div>
     </section>

@@ -121,10 +121,10 @@ export function BerandaSection() {
                     event: e,
                   })
                 }
-                className="btn-press group inline-flex items-center gap-3 rounded-full bg-ink py-2 pr-2 pl-5 text-[14px] font-semibold text-paper shadow-[0_14px_30px_-14px_rgba(17,18,20,0.7)] md:text-[15px]"
+                className="btn-press group inline-flex items-center gap-3 rounded-full bg-accent-blue py-2 pr-2 pl-5 text-[14px] font-semibold text-[#FFF3E3] shadow-[0_14px_30px_-14px_rgba(15,66,192,0.6)] md:text-[15px] dark:bg-accent-gold dark:text-[#080616] dark:shadow-[0_14px_30px_-14px_rgba(245,196,107,0.4)]"
               >
                 {about.heroPrimaryCta.label}
-                <span className="grid h-8 w-8 place-items-center rounded-full bg-paper/15 transition-transform duration-300 group-hover:translate-x-0.5">
+                <span className="grid h-8 w-8 place-items-center rounded-full bg-[#FFF3E3]/18 transition-transform duration-300 group-hover:translate-x-0.5 dark:bg-[#080616]/15">
                   {primaryExt ? <ArrowUpRightIcon size={15} weight="bold" /> : <ArrowRightIcon size={15} weight="bold" />}
                 </span>
               </a>

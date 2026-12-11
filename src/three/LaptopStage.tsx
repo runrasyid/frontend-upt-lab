@@ -32,7 +32,7 @@ class EnvBoundary extends Component<{ children: ReactNode; fallback: ReactNode }
 function LocalStudio() {
   return (
     <Environment resolution={256} environmentIntensity={0.85}>
-      <color attach="background" args={['#e9ebef']} />
+      <color attach="background" args={['#f5ebe0']} />
       <Lightformer form="rect" intensity={3} position={[0, 4, 2]} scale={[8, 2, 1]} />
       <Lightformer form="rect" intensity={1.6} position={[-4, 1, 1]} rotation-y={Math.PI / 2} scale={[6, 3, 1]} />
       <Lightformer form="rect" intensity={1.6} position={[4, 1, 1]} rotation-y={-Math.PI / 2} scale={[6, 3, 1]} />

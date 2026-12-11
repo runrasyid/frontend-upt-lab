@@ -40,7 +40,7 @@ export const mobileKeyframes: Record<StageKey, StageKeyframe> = {
   hero: { posX: 0, posY: -0.62, posZ: 0, rotX: 0.28, rotY: -0.34, rotZ: 0, scale: 0.72, stageOpacity: 1, ring: 0.45, parallax: 0.6 },
   pillars: { posX: 0.32, posY: 0.62, posZ: -1.2, rotX: 0.22, rotY: 0.44, rotZ: 0, scale: 0.62, stageOpacity: 0.35, ring: 0, parallax: 0 },
   labs: { posX: 0.6, posY: 0.5, posZ: -1.8, rotX: 0.12, rotY: 1.3, rotZ: 0, scale: 0.5, stageOpacity: 0.08, ring: 0, parallax: 0 },
-  process: { posX: 0, posY: 0.08, posZ: 0, rotX: 0.28, rotY: -0.5, rotZ: 0, scale: 0.7, stageOpacity: 1, ring: 1, parallax: 0 },
+  process: { posX: 0, posY: -0.04, posZ: 0, rotX: 0.26, rotY: -0.45, rotZ: 0, scale: 0.46, stageOpacity: 1, ring: 0.85, parallax: 0 },
   metrics: { posX: 0, posY: 0.1, posZ: -1.5, rotX: 0.34, rotY: 0.2, rotZ: 0, scale: 0.6, stageOpacity: 0.3, ring: 0.3, parallax: 0 },
   hidden: { posX: 0, posY: 0.2, posZ: -2.6, rotX: 0.4, rotY: 0.55, rotZ: 0, scale: 0.5, stageOpacity: 0, ring: 0, parallax: 0 },
 };

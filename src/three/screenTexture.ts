@@ -12,21 +12,21 @@ function drawScreen(ctx: CanvasRenderingContext2D) {
   ctx.save();
   ctx.clearRect(0, 0, w, h);
 
-  // Base
-  ctx.fillStyle = '#07090D';
+  // Base (#080616 deep midnight)
+  ctx.fillStyle = '#080616';
   ctx.fillRect(0, 0, w, h);
 
-  // Soft radial glows
+  // Soft radial glows (Royal Blue #0F42C0 + Warm Gold #F5C46B)
   const glow = ctx.createRadialGradient(w * 0.5, h * 0.52, 10, w * 0.5, h * 0.52, w * 0.62);
-  glow.addColorStop(0, 'rgba(126, 124, 168, 0.30)');
-  glow.addColorStop(0.45, 'rgba(91, 89, 138, 0.10)');
-  glow.addColorStop(1, 'rgba(7, 9, 13, 0)');
+  glow.addColorStop(0, 'rgba(15, 66, 192, 0.36)');
+  glow.addColorStop(0.48, 'rgba(15, 66, 192, 0.12)');
+  glow.addColorStop(1, 'rgba(8, 6, 22, 0)');
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, w, h);
 
-  const glow2 = ctx.createRadialGradient(w * 0.86, h * 0.1, 0, w * 0.86, h * 0.1, w * 0.4);
-  glow2.addColorStop(0, 'rgba(160, 200, 220, 0.10)');
-  glow2.addColorStop(1, 'rgba(7, 9, 13, 0)');
+  const glow2 = ctx.createRadialGradient(w * 0.86, h * 0.12, 0, w * 0.86, h * 0.12, w * 0.42);
+  glow2.addColorStop(0, 'rgba(245, 196, 107, 0.16)');
+  glow2.addColorStop(1, 'rgba(8, 6, 22, 0)');
   ctx.fillStyle = glow2;
   ctx.fillRect(0, 0, w, h);
 
@@ -67,7 +67,7 @@ function drawScreen(ctx: CanvasRenderingContext2D) {
   ctx.fillText('INSTITUT WIDYA PRATAMA', w - 30, 27);
 
   // Corner brackets (HUD)
-  ctx.strokeStyle = 'rgba(200, 204, 230, 0.35)';
+  ctx.strokeStyle = 'rgba(245, 196, 107, 0.38)';
   ctx.lineWidth = 2;
   const bx = 120;
   const by = 150;
@@ -84,27 +84,27 @@ function drawScreen(ctx: CanvasRenderingContext2D) {
   // Eyebrow
   ctx.textAlign = 'center';
   ctx.font = `500 18px ${MONO_FONT}`;
-  ctx.fillStyle = '#A9A7D0';
+  ctx.fillStyle = '#F5C46B';
   ctx.fillText('[ UPT LABORATORIUM ]', w / 2, 200);
 
   // Main headline
-  ctx.fillStyle = 'rgba(248, 249, 250, 0.72)';
+  ctx.fillStyle = 'rgba(255, 243, 227, 0.78)';
   ctx.font = `500 68px ${DISPLAY_FONT}`;
   ctx.fillText('selamat datang di', w / 2, 278);
 
-  ctx.fillStyle = '#F8F9FA';
+  ctx.fillStyle = '#FAF4EB';
   ctx.font = `700 84px ${DISPLAY_FONT}`;
   const line2 = 'upt laboratorium';
   ctx.fillText(line2, w / 2 - 14, 372);
   const lineWidth = ctx.measureText(line2).width;
 
   // Cursor accent
-  ctx.fillStyle = '#9C9AD0';
+  ctx.fillStyle = '#F5C46B';
   ctx.fillRect(w / 2 - 14 + lineWidth / 2 + 12, 336, 14, 70);
 
   // Sub label
   ctx.font = `400 19px ${MONO_FONT}`;
-  ctx.fillStyle = '#8A919C';
+  ctx.fillStyle = '#B5AFC9';
   ctx.fillText('pelaksana teknis lab komputer & bahasa', w / 2, 446);
 
   // Bottom telemetry
@@ -124,10 +124,10 @@ function drawScreen(ctx: CanvasRenderingContext2D) {
     cx += tw + 12;
   }
   // progress bar
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+  ctx.fillStyle = 'rgba(255, 243, 227, 0.1)';
   roundRect(ctx, w - 254, h - 34, 220, 6, 3);
   ctx.fill();
-  ctx.fillStyle = '#9C9AD0';
+  ctx.fillStyle = '#F5C46B';
   roundRect(ctx, w - 254, h - 34, 168, 6, 3);
   ctx.fill();
 
